@@ -81,7 +81,8 @@ function toBlocks(md) {
   while (i < lines.length) {
     const line = lines[i] ?? "";
 
-    if (line.trim() === "") {
+    // A comment on a line of its own is a note to whoever edits the file, not text for a page.
+    if (line.trim() === "" || /^<!--.*-->$/.test(line.trim())) {
       i += 1;
       continue;
     }
