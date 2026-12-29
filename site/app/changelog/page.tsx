@@ -82,7 +82,7 @@ export default function Page() {
                 </tr>
                 <tr>
                   <th scope="row" style={{ fontWeight: 400 }}>
-                    Harness, strictowl-bench
+                    Harness, bench-harness
                   </th>
                   <td>{harness.version ?? "not set"}</td>
                   <td className="not-run">not published</td>

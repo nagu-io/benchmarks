@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Mark } from "@/components/Mark";
+import { Wordmark } from "@/components/Mark";
 import { NAV } from "@/lib/site";
 
 export function TopBar() {
@@ -11,8 +11,7 @@ export function TopBar() {
     <header className="topbar on-ink">
       <div className="topbar-inner">
         <Link href="/" className="wordmark">
-          <Mark size={30} />
-          Strict Owl <span className="qualifier">Bench</span>
+          <Wordmark />
         </Link>
         <nav aria-label="Site">
           <ul className="nav-links">

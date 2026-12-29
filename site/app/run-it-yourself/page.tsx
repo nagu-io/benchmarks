@@ -32,7 +32,7 @@ export default function Page() {
             systems in a table.
           </p>
         </Reading>
-        <Rail label={`strictowl-bench ${harness.version ?? "not set"}`}>
+        <Rail label={`bench-harness ${harness.version ?? "not set"}`}>
           <p>
             Python package, MIT licensed, in <code>{harness.readmePath}</code>. No key is stored in it, or anywhere else
             in it: each adapter names the environment variable it reads.
@@ -56,7 +56,7 @@ export default function Page() {
           <TableWrap label="Adapters in the harness registry">
             <table className="table">
               <caption>
-                Read from <code>harness/src/strictowl_bench/data/models.yaml</code>. Charter 5.6: our own pipeline goes
+                Read from <code>harness/src/bench_harness/data/models.yaml</code>. Charter 5.6: our own pipeline goes
                 through the same adapter interface as anyone else&apos;s and appears in the same table.
               </caption>
               <thead>

@@ -35,7 +35,7 @@ govern everything here.
 
 **Who created it and who funded it?**
 
-Strict Owl, for its own benchmark programme. No external funding, no sponsorship
+Conclusion Labs, for its own benchmark programme. No external funding, no sponsorship
 and no paid placement (charter 5.7).
 
 ---

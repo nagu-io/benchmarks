@@ -38,7 +38,7 @@ on it without having built anything that generalises — and there are only four
 variants in this dataset, which makes memorisation cheap.
 
 The 200-document private split is drawn from the same distribution and never leaves
-Strict Owl. Its use is one comparison: the gap between a system's score on the
+Conclusion Labs. Its use is one comparison: the gap between a system's score on the
 public sample and its score on the private split.
 
 - A small gap, within the run-to-run spread reported in the results table, means the

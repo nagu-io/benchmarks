@@ -30,7 +30,7 @@ time to first token and turns to resolution. The definitions are in
 
 **Who created it and who funded it?**
 
-Strict Owl, for its own benchmark programme. No sponsorship, no paid placement, no
+Conclusion Labs, for its own benchmark programme. No sponsorship, no paid placement, no
 pre-agreed outcome. We sell voice and chat agents and our own system is scored by this
 suite, in the same table, sorted on the metric. Charter sections 5 and 8.4 are the
 discipline we accept in return, and section 9.10 states plainly that they do not remove our

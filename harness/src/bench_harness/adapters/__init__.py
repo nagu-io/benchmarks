@@ -73,7 +73,7 @@ def get_spec(name: str) -> AdapterSpec:
         return registry[name]
     raise ConfigError(
         f"unknown model {name!r}. Known models: {', '.join(registry_names())}. "
-        "Add a row to src/strictowl_bench/data/models.yaml to register another."
+        "Add a row to src/bench_harness/data/models.yaml to register another."
     )
 
 

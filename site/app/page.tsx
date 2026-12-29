@@ -38,7 +38,7 @@ export default function Page() {
             typed by hand. On {generatedAt} the build read {sources.length} source files.
           </p>
           <p>
-            Harness <code>strictowl-bench</code> {harness.version ?? "not set"}. Data CC BY 4.0, code MIT, in{" "}
+            Harness <code>bench-harness</code> {harness.version ?? "not set"}. Data CC BY 4.0, code MIT, in{" "}
             <a href={REPO_URL}>{REPO}</a>
             {REPO_PUBLISHED ? "." : ", not published yet."}
           </p>

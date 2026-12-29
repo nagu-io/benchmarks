@@ -1,9 +1,9 @@
 @import "tailwindcss";
 
-/* tokens:start — generated from the Strict Owl brand token set, which lives with the
+/* tokens:start — generated from the Conclusion Labs brand token set, which lives with the
    marketing site and is the single source for both sites. Do not edit by hand. */
 @theme static {
-  /* Strict Owl tokens v2.0.0, updated 2026-12-29. */
+  /* Conclusion Labs tokens v2.0.0, updated 2026-12-29. */
   --meta-version: "2.0.0";
   --meta-updated: "2026-12-29";
   /* colour */
@@ -11,7 +11,7 @@
   --color-card: #FFFFFF;
   --color-ink: #1C2329;
   --color-ink-raised: #273038;
-  --color-eye: #F2CB3D;
+  --color-signal: #F2CB3D;
   --color-yellow: #F5E9A0;
   --color-red: #B8321A;
   --color-rule: #CBD2D6;
@@ -160,7 +160,7 @@
     outline-offset: 2px;
   }
   .on-ink :focus-visible {
-    outline-color: var(--color-eye);
+    outline-color: var(--color-signal);
   }
   h1,
   h2,
@@ -743,7 +743,7 @@ main > .section:nth-of-type(odd) .card {
   top: -100px;
   z-index: 40;
   padding: 10px 16px;
-  background: var(--color-eye);
+  background: var(--color-signal);
   color: var(--color-ink);
   border-radius: 8px;
   font-size: 15px;
@@ -801,7 +801,7 @@ main > .section:nth-of-type(odd) .card {
   border-bottom-color: var(--color-annotation-on-ink);
 }
 .nav-links a[data-current="true"] {
-  border-bottom-color: var(--color-eye);
+  border-bottom-color: var(--color-signal);
 }
 @media (max-width: 1199px) {
   .topbar {

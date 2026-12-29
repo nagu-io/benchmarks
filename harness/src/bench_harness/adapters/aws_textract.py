@@ -40,7 +40,7 @@ class AwsTextractAdapter(Adapter):
         except ImportError:
             return Availability(
                 False,
-                "boto3 is not installed. Install it with: pip install 'strictowl-bench[aws]'",
+                "boto3 is not installed. Install it with: pip install -e '.[aws]'",
                 env_var=self.required_env[0],
             )
         return Availability(True, "", env_var=self.required_env[0])

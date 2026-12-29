@@ -667,7 +667,7 @@ function datasetExceptionEconomics() {
 function harnessFacts() {
   const pyproject = readText("harness/pyproject.toml") ?? "";
   const version = /^version\s*=\s*"([^"]+)"/m.exec(pyproject)?.[1] ?? null;
-  const yaml = readText("harness/src/strictowl_bench/data/models.yaml") ?? "";
+  const yaml = readText("harness/src/bench_harness/data/models.yaml") ?? "";
   // Minimal reader for this file's shape: a list of `- name:` blocks with flat keys.
   const models = [];
   let cur = null;

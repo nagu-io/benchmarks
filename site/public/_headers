@@ -1,4 +1,4 @@
-# Response headers for strictowl-bench.vercel.app.
+# Response headers for conclusion-bench.vercel.app.
 #
 # The site is a static export, so Next.js sets no headers of its own. Cloudflare Pages and
 # Netlify read this file. On any other host, copy these values into its header configuration.

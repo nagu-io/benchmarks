@@ -1,6 +1,6 @@
-# strictowl-bench configuration for this repository.
+# bench-harness configuration for this repository.
 #
-# `strictowl-bench` picks this up when it is run from harness/. A partner copies
+# `bench-harness` picks this up when it is run from harness/. A partner copies
 # config.example.yaml instead and points `dataset` at their own documents.
 
 suite: messy-scan
@@ -28,7 +28,7 @@ models:
   - name: azure-document-intelligence
     model_id: prebuilt-document
   - name: google-document-ai
-  - name: strictowl-pipeline
+  - name: lab-pipeline
 
 scoring:
   confidence_threshold: 0.85

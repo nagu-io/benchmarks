@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 
-export const SITE_NAME = "Strict Owl Bench";
-export const SITE_SHORT = "Strict Owl";
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://strictowl-bench.vercel.app").replace(/\/$/, "");
-export const MAIN_SITE_URL = "https://strictowl.vercel.app";
+/** The two names. Every page, title and link reads them from here. */
+export const SITE_NAME = "Conclusion Bench";
+export const LAB_NAME = "Conclusion Labs";
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://conclusion-bench.vercel.app").replace(/\/$/, "");
+export const MAIN_SITE_URL = "https://conclusionlabs.vercel.app";
 export const REPO = "nagu-io/benchmarks";
 export const REPO_URL = `https://github.com/${REPO}`;
 export const REPO_PUBLISHED = true;

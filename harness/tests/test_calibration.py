@@ -6,7 +6,7 @@ from dataclasses import dataclass
 
 import pytest
 
-from strictowl_bench.calibration import calibration_report
+from bench_harness.calibration import calibration_report
 
 
 @dataclass

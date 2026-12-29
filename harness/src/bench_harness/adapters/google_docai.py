@@ -38,7 +38,7 @@ class GoogleDocumentAIAdapter(Adapter):
             return Availability(
                 False,
                 "google-cloud-documentai is not installed. Install it with: "
-                "pip install 'strictowl-bench[gcp]'",
+                "pip install -e '.[gcp]'",
                 env_var=self.required_env[0],
             )
         return Availability(True, "", env_var=self.required_env[0])

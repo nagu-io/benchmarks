@@ -1,10 +1,10 @@
-"""The `strictowl-bench` command line.
+"""The `bench-harness` command line.
 
-    strictowl-bench run --suite messy-scan --model <name> --runs 3
-    strictowl-bench score --run-dir <path>
-    strictowl-bench report --run-dir <path>
-    strictowl-bench list-models
-    strictowl-bench validate-config
+    bench-harness run --suite messy-scan --model <name> --runs 3
+    bench-harness score --run-dir <path>
+    bench-harness report --run-dir <path>
+    bench-harness list-models
+    bench-harness validate-config
 
 `--dataset ./their-folder` points the harness at a partner's own documents.
 `--dry-run` exercises the whole path with a recorded fixture and no network.
@@ -20,19 +20,19 @@ from pathlib import Path
 from . import HARNESS_VERSION
 from .adapters import FIXTURE_MODEL_NAME, availability_for, load_registry
 from .config import Config, ModelEntry, load_config, validate_config
-from .errors import StrictOwlBenchError
+from .errors import BenchHarnessError
 from .runner import build_index, rebuild_report, rescore, run_model
 
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="strictowl-bench",
+        prog="bench-harness",
         description=(
-            "Evaluation harness for the Strict Owl benchmark suites. "
+            "Evaluation harness for the Conclusion Labs benchmark suites. "
             "Metric definitions come from 10-benchmarks/charter/methodology.md."
         ),
     )
-    parser.add_argument("--version", action="version", version=f"strictowl-bench {HARNESS_VERSION}")
+    parser.add_argument("--version", action="version", version=f"bench-harness {HARNESS_VERSION}")
     parser.add_argument("-c", "--config", help="path to a config file")
     sub = parser.add_subparsers(dest="command", required=True)
 
@@ -152,7 +152,7 @@ def cmd_run(args: argparse.Namespace) -> int:
                 dry_run=args.dry_run,
                 progress=say,
             )
-        except StrictOwlBenchError as exc:
+        except BenchHarnessError as exc:
             print(f"{entry.name}: {exc}", file=sys.stderr)
             exit_code = max(exit_code, exc.exit_code)
             continue
@@ -282,7 +282,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     try:
         return COMMANDS[args.command](args)
-    except StrictOwlBenchError as exc:
+    except BenchHarnessError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return exc.exit_code
     except KeyboardInterrupt:

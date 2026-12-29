@@ -38,10 +38,10 @@ from .util import append_jsonl, iso_now, redact, timestamp_slug, write_json
 
 NOT_A_RESULT = """# Not a result
 
-This folder holds the output of `strictowl-bench run --dry-run`.
+This folder holds the output of `bench-harness run --dry-run`.
 
 No model was called. The responses were produced by the recorded synthetic
-fixture at `src/strictowl_bench/data/dry-run-fixture.yaml`, which spoils field
+fixture at `src/bench_harness/data/dry-run-fixture.yaml`, which spoils field
 values on a fixed arithmetic cycle: every seventh instance is replaced with a
 marker string, every eleventh is dropped. Every number in this folder is an
 artefact of that cycle.

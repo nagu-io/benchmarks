@@ -1,7 +1,7 @@
-# strictowl-bench configuration
+# bench-harness configuration
 #
-# Copy to strictowl-bench.yaml and edit. Every value here can be overridden on the
-# command line. `strictowl-bench validate-config` checks it without running
+# Copy to bench-harness.yaml and edit. Every value here can be overridden on the
+# command line. `bench-harness validate-config` checks it without running
 # anything.
 
 suite: messy-scan
@@ -47,7 +47,7 @@ models:
   - name: azure-document-intelligence
     model_id: prebuilt-document
   - name: google-document-ai
-  - name: strictowl-pipeline
+  - name: lab-pipeline
 
 scoring:
   # The review-queue threshold. The exception rate is a function of it and moves

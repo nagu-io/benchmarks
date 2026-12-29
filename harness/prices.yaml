@@ -1,4 +1,4 @@
-# Price list — strictowl-bench
+# Price list — bench-harness
 #
 # Charter section 3.7.2: charges are taken from published list prices on a
 # stated date, and the price list date is printed with every cost figure.
@@ -9,7 +9,7 @@
 # EVERY FIGURE BELOW IS A PLACEHOLDER TO VERIFY. Nothing here was read from a
 # provider's price page, and nothing here was invented to look plausible. Until
 # a person fills these in from the provider's own published page and sets
-# `verified: true` with the date they read it, `strictowl-bench` reports cost as
+# `verified: true` with the date they read it, `bench-harness` reports cost as
 # `not priced` and refuses to enforce a spend cap.
 #
 # How to fill this in
@@ -117,7 +117,7 @@ providers:
     source_url: null
     verified_on: null
 
-  strictowl_pipeline:
+  lab_pipeline:
     billing: per_document
     verified: false
     per_document: null         # placeholder — our own cost, to be supplied

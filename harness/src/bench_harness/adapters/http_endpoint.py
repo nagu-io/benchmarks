@@ -51,8 +51,8 @@ from .transport import HttpTransport, Request
 class HttpEndpointAdapter(Adapter):
     adapter_name = "http-endpoint"
     provider = "generic"
-    required_env = ("STRICTOWL_HTTP_ENDPOINT_URL",)
-    optional_env = ("STRICTOWL_HTTP_ENDPOINT_TOKEN",)
+    required_env = ("BENCH_HTTP_ENDPOINT_URL",)
+    optional_env = ("BENCH_HTTP_ENDPOINT_TOKEN",)
     interface_notes = (
         "The endpoint receives the same rendered prompt and the same page images "
         "as every model, in one JSON POST.",
@@ -61,14 +61,14 @@ class HttpEndpointAdapter(Adapter):
     )
 
     def _extra_availability(self) -> Availability:
-        url = self._env("STRICTOWL_HTTP_ENDPOINT_URL")
+        url = self._env("BENCH_HTTP_ENDPOINT_URL")
         if not url.startswith(("http://", "https://")):
             return Availability(
                 False,
-                "STRICTOWL_HTTP_ENDPOINT_URL is set but is not an http or https URL",
-                env_var="STRICTOWL_HTTP_ENDPOINT_URL",
+                "BENCH_HTTP_ENDPOINT_URL is set but is not an http or https URL",
+                env_var="BENCH_HTTP_ENDPOINT_URL",
             )
-        return Availability(True, "", env_var="STRICTOWL_HTTP_ENDPOINT_URL")
+        return Availability(True, "", env_var="BENCH_HTTP_ENDPOINT_URL")
 
     def _build_request(self, document: Document, rendered_prompt: str) -> Request:
         pages = []
@@ -79,7 +79,7 @@ class HttpEndpointAdapter(Adapter):
                 "content_base64": encode_b64(page),
             })
         headers = {"Content-Type": "application/json"}
-        token = self._env("STRICTOWL_HTTP_ENDPOINT_TOKEN")
+        token = self._env("BENCH_HTTP_ENDPOINT_TOKEN")
         if token:
             headers["Authorization"] = f"Bearer {token}"
         body = {
@@ -95,7 +95,7 @@ class HttpEndpointAdapter(Adapter):
             body["model"] = self.spec.model_id
         return Request(
             "POST",
-            self._env("STRICTOWL_HTTP_ENDPOINT_URL"),
+            self._env("BENCH_HTTP_ENDPOINT_URL"),
             headers=headers,
             json_body=body,
             timeout=float(self.options.get("timeout_s", 180)),

@@ -4,7 +4,13 @@
     {
       "source": "/:path*",
       "has": [{ "type": "host", "value": "entailment-benchmarks.vercel.app" }],
-      "destination": "https://strictowl-bench.vercel.app/:path*",
+      "destination": "https://conclusion-bench.vercel.app/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "strictowl-bench.vercel.app" }],
+      "destination": "https://conclusion-bench.vercel.app/:path*",
       "permanent": false
     }
   ]

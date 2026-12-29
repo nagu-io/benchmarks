@@ -1,6 +1,6 @@
 """The adapter boundary.
 
-This is the interface strictowl-bench wires into. A system under test is anything that
+This is the interface bench-harness wires into. A system under test is anything that
 implements AgentAdapter. Nothing else in the suite knows how a system is reached.
 
 Contract, in words:

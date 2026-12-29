@@ -4,9 +4,9 @@ from __future__ import annotations
 
 import pytest
 
-from strictowl_bench.adapters.base import Response, TokenCounts, response_from_text
-from strictowl_bench.errors import ReconciliationError
-from strictowl_bench.scoring import (
+from bench_harness.adapters.base import Response, TokenCounts, response_from_text
+from bench_harness.errors import ReconciliationError
+from bench_harness.scoring import (
     Admission,
     ScoringSettings,
     audit_draw,

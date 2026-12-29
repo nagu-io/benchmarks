@@ -3,13 +3,13 @@ requires = ["setuptools>=64"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "strictowl-bench"
+name = "bench-harness"
 version = "1.0.0"
-description = "Evaluation harness for the Strict Owl benchmark suites. Messy Scan is implemented."
+description = "Evaluation harness for the Conclusion Labs benchmark suites. Messy Scan is implemented."
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "MIT" }
-authors = [{ name = "Strict Owl" }]
+authors = [{ name = "Conclusion Labs" }]
 keywords = ["benchmark", "document-extraction", "evaluation", "calibration"]
 classifiers = [
   "License :: OSI Approved :: MIT License",
@@ -28,7 +28,7 @@ gcp = ["google-cloud-documentai>=2.20"]
 dev = ["pytest>=8.0"]
 
 [project.scripts]
-strictowl-bench = "strictowl_bench.cli:main"
+bench-harness = "bench_harness.cli:main"
 
 [project.urls]
 Homepage = "https://github.com/nagu-io/benchmarks"
@@ -38,7 +38,7 @@ Source = "https://github.com/nagu-io/benchmarks"
 where = ["src"]
 
 [tool.setuptools.package-data]
-strictowl_bench = ["data/*.yaml", "data/*.md"]
+bench_harness = ["data/*.yaml", "data/*.md"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

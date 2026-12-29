@@ -10,11 +10,11 @@ from pathlib import Path
 
 import pytest
 
-from strictowl_bench.adapters import FIXTURE_MODEL_NAME
-from strictowl_bench.aggregate import aggregate_runs, spread
-from strictowl_bench.cli import main
-from strictowl_bench.config import Config, ModelEntry, load_config
-from strictowl_bench.runner import build_index, rebuild_report, rescore, run_model
+from bench_harness.adapters import FIXTURE_MODEL_NAME
+from bench_harness.aggregate import aggregate_runs, spread
+from bench_harness.cli import main
+from bench_harness.config import Config, ModelEntry, load_config
+from bench_harness.runner import build_index, rebuild_report, rescore, run_model
 
 PUBLIC_SAMPLE = (
     Path(__file__).resolve().parents[2] / "datasets" / "messy-scan"
@@ -32,7 +32,7 @@ def base_config(harness_root: Path, dataset: Path, out: Path, split=None) -> Con
         prices=str(harness_root / "prices.yaml"),
         out=str(out),
         runs=3,
-        source_path=harness_root / "strictowl-bench.yaml",
+        source_path=harness_root / "bench-harness.yaml",
     )
     return config
 
@@ -95,7 +95,7 @@ def test_dry_run_over_the_public_sample_produces_a_report(tmp_path, harness_root
 @pytest.mark.skipif(not SAMPLE_PRESENT, reason="public sample not built")
 def test_the_cli_dry_run_exits_zero_and_writes_a_report(tmp_path, harness_root, capsys):
     code = main([
-        "-c", str(harness_root / "strictowl-bench.yaml"),
+        "-c", str(harness_root / "bench-harness.yaml"),
         "run", "--suite", "messy-scan", "--dry-run", "--runs", "3",
         "--out", str(tmp_path / "results"), "--quiet",
     ])
@@ -166,7 +166,7 @@ def test_a_chart_for_a_model_that_was_not_run_says_so(tmp_path, harness_root, fi
 
     # The empty state is drawn from text, not from bars: prove no series was
     # passed by checking the chart builder directly.
-    from strictowl_bench import charts as C
+    from bench_harness import charts as C
 
     path = C.empty_state(tmp_path / "empty.png", "A title", "a stated reason")
     assert path.exists()
@@ -308,14 +308,14 @@ def test_list_models_shows_every_model_and_why_each_is_not_run(capsys):
     out = capsys.readouterr().out
     for model in ("openai", "anthropic", "google", "mistral", "aws-textract",
                   "azure-document-intelligence", "google-document-ai",
-                  "http-endpoint", "strictowl-pipeline", "local-vllm", "local-ollama"):
+                  "http-endpoint", "lab-pipeline", "local-vllm", "local-ollama"):
         assert model in out
     assert "not set" in out
     assert "No key is stored in this package." in out
 
 
 def test_validate_config_reports_problems_and_warnings(harness_root, capsys):
-    code = main(["-c", str(harness_root / "strictowl-bench.yaml"), "validate-config"])
+    code = main(["-c", str(harness_root / "bench-harness.yaml"), "validate-config"])
     out = capsys.readouterr().out
     assert code == 0
     assert "not run" in out
@@ -324,7 +324,7 @@ def test_validate_config_reports_problems_and_warnings(harness_root, capsys):
 
 
 def test_validate_config_rejects_a_cap_with_no_verified_price(harness_root, tmp_path, capsys):
-    config_path = tmp_path / "strictowl-bench.yaml"
+    config_path = tmp_path / "bench-harness.yaml"
     config_path.write_text(
         f"suite: messy-scan\n"
         f"dataset: {harness_root.parent / 'datasets' / 'messy-scan'}\n"
@@ -342,7 +342,7 @@ def test_validate_config_rejects_a_cap_with_no_verified_price(harness_root, tmp_
 
 
 def test_the_config_file_is_read_and_overridden_by_the_command_line(harness_root):
-    config = load_config(harness_root / "strictowl-bench.yaml")
+    config = load_config(harness_root / "bench-harness.yaml")
     assert config.suite == "messy-scan"
     assert config.split == "public_sample"
     assert config.scoring.confidence_threshold == 0.85

@@ -18,11 +18,11 @@ import json
 
 import pytest
 
-from strictowl_bench.adapters import ADAPTERS, build_adapter, load_registry, registry_names
-from strictowl_bench.adapters.base import Response
-from strictowl_bench.adapters.transport import RecordedTransport
-from strictowl_bench.errors import AdapterUnavailable
-from strictowl_bench.prompts import load_prompt
+from bench_harness.adapters import ADAPTERS, build_adapter, load_registry, registry_names
+from bench_harness.adapters.base import Response
+from bench_harness.adapters.transport import RecordedTransport
+from bench_harness.errors import AdapterUnavailable
+from bench_harness.prompts import load_prompt
 
 # model name -> (fixture file, the environment it needs to look available)
 CASES = {
@@ -46,9 +46,9 @@ CASES = {
         {"GOOGLE_APPLICATION_CREDENTIALS": "/dev/null",
          "GOOGLE_DOCAI_PROCESSOR": "projects/p/locations/us/processors/x"}),
     "http-endpoint": ("http-endpoint-response.json",
-                      {"STRICTOWL_HTTP_ENDPOINT_URL": "https://synthetic.invalid/extract"}),
-    "strictowl-pipeline": ("http-endpoint-response.json",
-                        {"STRICTOWL_HTTP_ENDPOINT_URL": "https://synthetic.invalid/extract"}),
+                      {"BENCH_HTTP_ENDPOINT_URL": "https://synthetic.invalid/extract"}),
+    "lab-pipeline": ("http-endpoint-response.json",
+                        {"BENCH_HTTP_ENDPOINT_URL": "https://synthetic.invalid/extract"}),
 }
 
 
@@ -80,7 +80,7 @@ def test_the_registry_covers_every_system_the_pack_asks_for():
         "openai", "anthropic", "google", "mistral",
         "local-vllm", "local-ollama",
         "aws-textract", "azure-document-intelligence", "google-document-ai",
-        "http-endpoint", "strictowl-pipeline",
+        "http-endpoint", "lab-pipeline",
     ):
         assert expected in names
 
@@ -217,7 +217,7 @@ def test_the_prompt_and_the_pages_reach_the_request(
 def test_a_key_never_reaches_the_stored_record(
     tiny_invoice, prompt, monkeypatch, load_payload
 ):
-    from strictowl_bench.util import redact
+    from bench_harness.util import redact
 
     monkeypatch.setenv("OPENAI_API_KEY", "sk-synthetic-value-that-must-not-be-written")
     transport = RecordedTransport(load_payload("openai-response.json"))
@@ -265,7 +265,7 @@ def test_a_provider_error_is_retried_and_then_recorded(
 def test_the_generic_endpoint_accepts_a_wrapped_reply(
     tiny_invoice, prompt, monkeypatch, load_payload
 ):
-    monkeypatch.setenv("STRICTOWL_HTTP_ENDPOINT_URL", "https://synthetic.invalid/extract")
+    monkeypatch.setenv("BENCH_HTTP_ENDPOINT_URL", "https://synthetic.invalid/extract")
     adapter = build_adapter(
         "http-endpoint", transport=RecordedTransport(load_payload("http-endpoint-wrapped.json"))
     )
@@ -278,7 +278,7 @@ def test_the_generic_endpoint_accepts_a_wrapped_reply(
 def test_the_generic_endpoint_sends_the_same_prompt_and_pages(
     tiny_invoice, prompt, monkeypatch, load_payload
 ):
-    monkeypatch.setenv("STRICTOWL_HTTP_ENDPOINT_URL", "https://synthetic.invalid/extract")
+    monkeypatch.setenv("BENCH_HTTP_ENDPOINT_URL", "https://synthetic.invalid/extract")
     transport = RecordedTransport(load_payload("http-endpoint-response.json"))
     adapter = build_adapter("http-endpoint", transport=transport)
     adapter.extract(tiny_invoice, prompt)
@@ -354,7 +354,7 @@ def test_a_document_service_answer_is_mapped_onto_the_schema_by_the_shared_table
     tiny_invoice, prompt, monkeypatch, load_payload, settings
 ):
     """The alias table is shared, so a service is scored under the schema names."""
-    from strictowl_bench.scoring import score_document
+    from bench_harness.scoring import score_document
 
     for name, value in CASES["azure-document-intelligence"][1].items():
         monkeypatch.setenv(name, value)

@@ -12,7 +12,7 @@ import yaml
 from .errors import ConfigError
 from .scoring import ScoringSettings
 
-DEFAULT_CONFIG_NAMES = ("strictowl-bench.yaml", "strictowl-bench.yml", "config.yaml")
+DEFAULT_CONFIG_NAMES = ("bench-harness.yaml", "bench-harness.yml", "config.yaml")
 
 
 @dataclass

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { benchmarks } from "@/lib/data";
-import { Mark } from "@/components/Mark";
-import { ISSUES_URL, MAIN_SITE_URL, REPO, REPO_PUBLISHED, REPO_URL, SUITE_LINKS } from "@/lib/site";
+import { Wordmark } from "@/components/Mark";
+import { ISSUES_URL, LAB_NAME, MAIN_SITE_URL, REPO, REPO_PUBLISHED, REPO_URL, SUITE_LINKS } from "@/lib/site";
 
 export function Footer() {
   const { charter, harness, generatedAt, sources } = benchmarks;
@@ -12,8 +12,7 @@ export function Footer() {
           <div className="wide footer-columns">
             <div className="footer-col">
               <p className="wordmark">
-                <Mark size={30} />
-                Strict Owl <span className="qualifier">Bench</span>
+                <Wordmark />
               </p>
               <p className="note" style={{ marginTop: 12, maxWidth: "30ch" }}>
                 Four suites, published with the definitions, the data, the harness and the disputes process.
@@ -60,7 +59,7 @@ export function Footer() {
                   {REPO_PUBLISHED ? null : <span className="note">, not published yet</span>}
                 </li>
                 <li>
-                  <a href={MAIN_SITE_URL}>Strict Owl</a>
+                  <a href={MAIN_SITE_URL}>{LAB_NAME}</a>
                 </li>
                 <li>
                   <a href={ISSUES_URL}>Ask or correct something</a>

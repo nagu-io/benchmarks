@@ -29,7 +29,7 @@ the changelog if you want that, and we will not credit you if you do not.
   particular anything that would cause it to leak a key it reads from the environment, write
   outside its output directory, or execute content from a dataset or a provider response.
 - The dataset generators, validators, scorers and drift simulators under `datasets/`.
-- The published site at strictowl-bench.vercel.app.
+- The published site at conclusion-bench.vercel.app.
 - Anything in this repository that would let a contributor's pull request run code in our CI
   with access to a secret.
 
@@ -44,7 +44,7 @@ the changelog if you want that, and we will not credit you if you do not.
 
 No API key, token, credential or private endpoint appears in this repository, and none is
 stored in the harness. Every adapter reads its key from an environment variable it names in
-`harness/src/strictowl_bench/data/models.yaml`, and the harness never writes one to a log, a
+`harness/src/bench_harness/data/models.yaml`, and the harness never writes one to a log, a
 report, a run record or a chart.
 
 If you find a key committed anywhere in the history, treat it as a vulnerability and tell us
