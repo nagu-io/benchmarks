@@ -158,5 +158,5 @@ Nine checks. It exits non-zero if any of them fails.
 
 ## Licence
 
-Data: CC BY 4.0. Code: MIT. Attribution: "Messy Scan dataset v1.0.0, Entailment Labs,
+Data: CC BY 4.0. Code: MIT. Attribution: "Messy Scan dataset v1.0.0, Strict Owl,
 CC BY 4.0".

@@ -1,10 +1,10 @@
-"""The `entail-bench` command line.
+"""The `strictowl-bench` command line.
 
-    entail-bench run --suite messy-scan --model <name> --runs 3
-    entail-bench score --run-dir <path>
-    entail-bench report --run-dir <path>
-    entail-bench list-models
-    entail-bench validate-config
+    strictowl-bench run --suite messy-scan --model <name> --runs 3
+    strictowl-bench score --run-dir <path>
+    strictowl-bench report --run-dir <path>
+    strictowl-bench list-models
+    strictowl-bench validate-config
 
 `--dataset ./their-folder` points the harness at a partner's own documents.
 `--dry-run` exercises the whole path with a recorded fixture and no network.
@@ -20,19 +20,19 @@ from pathlib import Path
 from . import HARNESS_VERSION
 from .adapters import FIXTURE_MODEL_NAME, availability_for, load_registry
 from .config import Config, ModelEntry, load_config, validate_config
-from .errors import EntailBenchError
+from .errors import StrictOwlBenchError
 from .runner import build_index, rebuild_report, rescore, run_model
 
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="entail-bench",
+        prog="strictowl-bench",
         description=(
-            "Evaluation harness for the Entailment Labs benchmark suites. "
+            "Evaluation harness for the Strict Owl benchmark suites. "
             "Metric definitions come from 10-benchmarks/charter/methodology.md."
         ),
     )
-    parser.add_argument("--version", action="version", version=f"entail-bench {HARNESS_VERSION}")
+    parser.add_argument("--version", action="version", version=f"strictowl-bench {HARNESS_VERSION}")
     parser.add_argument("-c", "--config", help="path to a config file")
     sub = parser.add_subparsers(dest="command", required=True)
 
@@ -152,7 +152,7 @@ def cmd_run(args: argparse.Namespace) -> int:
                 dry_run=args.dry_run,
                 progress=say,
             )
-        except EntailBenchError as exc:
+        except StrictOwlBenchError as exc:
             print(f"{entry.name}: {exc}", file=sys.stderr)
             exit_code = max(exit_code, exc.exit_code)
             continue
@@ -282,7 +282,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     try:
         return COMMANDS[args.command](args)
-    except EntailBenchError as exc:
+    except StrictOwlBenchError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return exc.exit_code
     except KeyboardInterrupt:

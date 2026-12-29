@@ -3,7 +3,7 @@ import { benchmarks, charterSection } from "@/lib/data";
 import { Rail, Reading, Section, SectionHeading, Wide } from "@/components/Section";
 import { Blocks } from "@/components/Markdown";
 import { TableWrap } from "@/components/TableWrap";
-import { EMAILS, pageMeta, REPO, REPO_PUBLISHED, REPO_URL } from "@/lib/site";
+import { ISSUES_URL, pageMeta, REPO, REPO_PUBLISHED } from "@/lib/site";
 
 export const metadata = pageMeta({
   title: "Disputes",
@@ -37,13 +37,11 @@ export default function Page() {
         </Reading>
         <Rail label="How to raise one">
           <p>
-            Open the &quot;dispute a result&quot; issue template in <a href={REPO_URL}>{REPO}</a>, or write to{" "}
-            <a href={`mailto:${EMAILS.hello}`}>{EMAILS.hello}</a>.
+            Open the &quot;dispute a result&quot; issue template in <a href={ISSUES_URL}>{REPO}</a>.
           </p>
           {REPO_PUBLISHED ? null : (
             <p>
-              The public repository is not created yet, so the issue template is not live. Until it is, the email route
-              is the one that works.
+              The public repository is not created yet, so the issue template is not live.
             </p>
           )}
           <p>

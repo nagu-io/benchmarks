@@ -1,21 +1,24 @@
 @import "tailwindcss";
 
-/* tokens:start — generated from the Entailment Labs brand token set, which lives with the
+/* tokens:start — generated from the Strict Owl brand token set, which lives with the
    marketing site and is the single source for both sites. Do not edit by hand. */
 @theme static {
-  /* Entailment Labs tokens v1.0.0, updated 2026-09-01. */
-  --meta-version: "1.0.0";
-  --meta-updated: "2026-09-01";
+  /* Strict Owl tokens v2.0.0, updated 2026-12-29. */
+  --meta-version: "2.0.0";
+  --meta-updated: "2026-12-29";
   /* colour */
-  --color-paper: #E4E8EA;
+  --color-paper: #F1F4F5;
+  --color-card: #FFFFFF;
   --color-ink: #1C2329;
+  --color-ink-raised: #273038;
+  --color-eye: #F2CB3D;
   --color-yellow: #F5E9A0;
   --color-red: #B8321A;
-  --color-rule: #B7BEC3;
+  --color-rule: #CBD2D6;
   --color-annotation-on-paper: #585E63;
   --color-annotation-on-ink: #A8ADB0;
   --color-ink-hover: #33393E;
-  --color-paper-hover: #D9DEE1;
+  --color-paper-hover: #E3E8EA;
   --color-ink-alpha70: rgba(28, 35, 41, 0.7);
   --color-paper-alpha70: rgba(228, 232, 234, 0.7);
   /* type */
@@ -92,14 +95,14 @@
   --grid-rail--width: 302px;
   --grid-mobile-breakpoint: 375px;
   /* radius */
-  --radius-input: 2px;
-  --radius-card: 2px;
-  --radius-button: 2px;
+  --radius-input: 8px;
+  --radius-card: 12px;
+  --radius-button: 8px;
   /* border */
-  --border-hairline: 1px solid #B7BEC3;
+  --border-hairline: 1px solid #CBD2D6;
   --border-focus-ring: 2px solid #1C2329;
   --border-focus-ring--offset: 2px;
-  --border-focus-ring-on-ink: 2px solid #E4E8EA;
+  --border-focus-ring-on-ink: 2px solid #F2CB3D;
   --border-focus-ring-on-ink--offset: 2px;
   --border-margin-stroke: 2px solid #B8321A;
   /* control */
@@ -123,10 +126,9 @@
 }
 /* tokens:end */
 
-/* Derived, not tokens. --rule-on-ink is rule grey at 45%; --card-paper is paper at 50% over white. */
+/* Derived, not a token. --rule-on-ink is rule grey at 28%. */
 :root {
-  --rule-on-ink: rgba(183, 190, 195, 0.45);
-  --card-paper: #f1f3f4;
+  --rule-on-ink: rgba(203, 210, 214, 0.28);
 }
 
 @layer base {
@@ -134,7 +136,7 @@
     background: var(--color-paper);
     color: var(--color-ink);
     -webkit-font-smoothing: antialiased;
-    scroll-padding-top: 72px;
+    scroll-padding-top: 88px;
   }
   body {
     margin: 0;
@@ -156,6 +158,9 @@
   :focus-visible {
     outline: 2px solid var(--color-ink);
     outline-offset: 2px;
+  }
+  .on-ink :focus-visible {
+    outline-color: var(--color-eye);
   }
   h1,
   h2,
@@ -186,15 +191,17 @@
 /* Type roles. The benchmark site is the marketing site's system one notch plainer:
    the 96px display is not used here, and the page title is the largest thing on a page. */
 .page-title {
-  font-size: clamp(40px, 4vw, 56px);
+  font-size: clamp(42px, 4.8vw, 68px);
   line-height: 1.02;
   letter-spacing: -0.02em;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
+  text-wrap: balance;
 }
 .h-section {
-  font-size: clamp(28px, 2.6vw, 36px);
-  line-height: 1.1;
-  letter-spacing: -0.01em;
+  font-size: clamp(30px, 3vw, 44px);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
 }
 .h-title {
   font-size: 22px;
@@ -215,9 +222,12 @@
   max-width: 68ch;
 }
 .note {
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.45;
   color: var(--color-annotation-on-paper);
+}
+.on-ink .note {
+  color: var(--color-annotation-on-ink);
 }
 .ui {
   font-size: 15px;
@@ -228,6 +238,9 @@
   border-left: 2px solid var(--color-red);
 }
 .wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   font-family: var(--font-plex-condensed), var(--font-condensed);
   font-weight: 500;
   font-size: 22px;
@@ -236,7 +249,7 @@
   white-space: nowrap;
 }
 .wordmark .qualifier {
-  color: var(--color-annotation-on-paper);
+  color: var(--color-annotation-on-ink);
 }
 .highlight {
   background: var(--color-yellow);
@@ -261,9 +274,9 @@
   margin-top: 32px;
 }
 
-/* Grid: 12 columns, 1280 max, 24px gutters. */
+/* Grid: 12 columns, 1200 of content, 24px gutters. */
 .container {
-  max-width: 1344px;
+  max-width: 1264px;
   margin: 0 auto;
   padding-left: 32px;
   padding-right: 32px;
@@ -276,11 +289,11 @@
   align-items: start;
 }
 .reading {
-  grid-column: 2 / span 7;
+  grid-column: 1 / span 8;
   min-width: 0;
 }
 .wide {
-  grid-column: 2 / span 11;
+  grid-column: 1 / -1;
   min-width: 0;
 }
 /* Full bleed across the grid, for a data table that needs every column. */
@@ -291,9 +304,15 @@
 .rail {
   grid-column: 10 / span 3;
   min-width: 0;
-  font-size: 13px;
-  line-height: 1.45;
+  padding: 4px 0 4px 20px;
+  border-left: 1px solid var(--color-rule);
+  font-size: 14px;
+  line-height: 1.5;
   color: var(--color-annotation-on-paper);
+}
+.on-ink .rail {
+  border-left-color: var(--rule-on-ink);
+  color: var(--color-annotation-on-ink);
 }
 .rail p + p,
 .rail p + ul,
@@ -301,14 +320,26 @@
   margin-top: 16px;
 }
 .section {
-  border-top: 1px solid var(--color-rule);
+  position: relative;
 }
 .section > .container {
-  padding-top: 40px;
+  padding-top: 72px;
   padding-bottom: 72px;
 }
+/* Every second section is a card's white, so a long page has a rhythm without rules across it. */
+main > .section:nth-of-type(odd) {
+  background: var(--color-card);
+}
+main > .section.section-hero {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
 .section-hero > .container {
-  padding-top: 32px;
+  padding-top: 64px;
+}
+.section-hero .lead,
+.section-hero .body {
+  color: #d5dadd;
 }
 .section-tight > .container {
   padding-bottom: 40px;
@@ -329,8 +360,11 @@
     margin-top: 24px;
   }
   .section > .container {
-    padding-top: 32px;
-    padding-bottom: 56px;
+    padding-top: 48px;
+    padding-bottom: 48px;
+  }
+  .section-hero > .container {
+    padding-top: 36px;
   }
 }
 
@@ -339,10 +373,10 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 44px;
-  padding: 0 20px;
+  min-height: 48px;
+  padding: 0 22px;
   border: 0;
-  border-radius: 2px;
+  border-radius: 8px;
   font-size: 15px;
   font-weight: 500;
   line-height: 1.4;
@@ -360,7 +394,7 @@
 }
 .label {
   display: block;
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.4;
   color: var(--color-annotation-on-paper);
   margin-bottom: 6px;
@@ -368,14 +402,14 @@
 .select {
   display: block;
   width: 100%;
-  height: 44px;
-  border: 1px solid var(--color-rule);
-  border-radius: 2px;
+  height: 48px;
+  border: 1px solid #79848b;
+  border-radius: 8px;
   padding: 0 12px;
   font: inherit;
   font-size: 15px;
   line-height: 1.4;
-  background: var(--color-paper);
+  background: var(--color-card);
   color: var(--color-ink);
 }
 .select:disabled {
@@ -406,6 +440,10 @@
 /* Tables. Real tables, hairlines, nothing else. */
 .table-wrap {
   overflow-x: auto;
+  padding: 6px 24px;
+  border: 1px solid var(--color-rule);
+  border-radius: 12px;
+  background: var(--color-card);
 }
 .table {
   width: 100%;
@@ -416,14 +454,15 @@
 .table th,
 .table td {
   text-align: left;
-  padding: 10px 16px 10px 0;
+  padding: 13px 20px 13px 0;
   border-bottom: 1px solid var(--color-rule);
   vertical-align: top;
 }
 .table thead th {
+  font-size: 14px;
   font-weight: 500;
-  border-bottom: 1px solid var(--color-ink);
   vertical-align: bottom;
+  color: var(--color-annotation-on-paper);
 }
 .table th:last-child,
 .table td:last-child {
@@ -445,10 +484,14 @@
 .table caption {
   caption-side: top;
   text-align: left;
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.45;
   color: var(--color-annotation-on-paper);
-  padding-bottom: 12px;
+  padding: 14px 0 6px;
+}
+
+.table tbody tr:last-child > * {
+  border-bottom: 0;
 }
 
 /* Sortable header: a button inside the th, so keyboard and screen readers get the real control. */
@@ -481,7 +524,7 @@
   outline-offset: 2px;
 }
 .sort-state {
-  font-size: 13px;
+  font-size: 14px;
   color: var(--color-annotation-on-paper);
   font-weight: 400;
   min-width: 1ch;
@@ -500,19 +543,20 @@
   margin-bottom: 24px;
 }
 .filter-note {
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.45;
   color: var(--color-annotation-on-paper);
   margin-top: 12px;
 }
 
-/* The status banner. A hairline box, no colour fill, no icon. */
+/* The status banner. */
 .banner {
   border: 1px solid var(--color-rule);
-  border-left: 2px solid var(--color-red);
-  border-radius: 2px;
-  padding: 20px 24px;
-  max-width: 68ch;
+  border-left: 4px solid var(--color-red);
+  border-radius: 12px;
+  padding: 24px 28px;
+  max-width: 76ch;
+  background: var(--color-card);
 }
 .banner h2,
 .banner p.banner-title {
@@ -550,7 +594,7 @@
   max-width: 900px;
 }
 .def dt {
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.45;
   color: var(--color-annotation-on-paper);
 }
@@ -573,8 +617,8 @@
    at the annotation size and keep the sans face, with tabular figures. */
 .code {
   border: 1px solid var(--color-rule);
-  border-radius: 2px;
-  background: var(--card-paper);
+  border-radius: 8px;
+  background: var(--color-paper);
   padding: 16px;
   overflow-x: auto;
   font-size: 14px;
@@ -584,18 +628,22 @@
   tab-size: 2;
 }
 .code-heading {
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.45;
   color: var(--color-annotation-on-paper);
   margin-bottom: 8px;
 }
 code {
   font-family: inherit;
-  background: var(--card-paper);
+  background: var(--color-paper);
   border: 1px solid var(--color-rule);
-  border-radius: 2px;
+  border-radius: 8px;
   padding: 0 4px;
   font-size: 0.95em;
+}
+.on-ink code {
+  border-color: transparent;
+  background: var(--color-ink-raised);
 }
 .code code {
   background: none;
@@ -613,30 +661,40 @@ code {
   border-top: 1px solid var(--color-rule);
 }
 .card {
-  display: block;
+  display: flex;
+  flex-direction: column;
   border: 1px solid var(--color-rule);
-  border-radius: 2px;
-  padding: 24px;
+  border-radius: 12px;
+  padding: 26px 28px 24px;
+  background: var(--color-card);
   text-decoration: none;
   color: var(--color-ink);
+  transition: border-color 120ms linear;
+}
+main > .section:nth-of-type(odd) .card {
+  background: var(--color-paper);
+}
+.card:hover {
+  border-color: var(--color-ink);
+}
+.card:hover .h-title {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
 }
 .card-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(248px, 1fr));
-  gap: 24px;
-}
-@media (max-width: 379px) {
-  .card-grid {
-    grid-template-columns: 1fr;
-  }
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 252px), 1fr));
+  gap: 20px;
 }
 
 /* Chart. The three marks: yellow fill for what the machine did, a red stroke for what a
    person did, rule grey hairlines for the frame. No gridlines beyond the baseline. */
 .chart {
   border: 1px solid var(--color-rule);
-  border-radius: 2px;
+  border-radius: 12px;
   padding: 24px;
+  background: var(--color-card);
 }
 .chart-empty {
   display: flex;
@@ -651,7 +709,7 @@ code {
   flex-wrap: wrap;
   gap: 8px 24px;
   margin-top: 16px;
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.45;
   color: var(--color-annotation-on-paper);
   list-style: none;
@@ -683,11 +741,11 @@ code {
   position: absolute;
   left: 16px;
   top: -100px;
-  z-index: 10;
+  z-index: 40;
   padding: 10px 16px;
-  background: var(--color-ink);
-  color: var(--color-paper);
-  border-radius: 2px;
+  background: var(--color-eye);
+  color: var(--color-ink);
+  border-radius: 8px;
   font-size: 15px;
 }
 .skip-link:focus {
@@ -707,22 +765,25 @@ code {
 
 /* Top bar and footer */
 .topbar {
-  background: var(--color-paper);
-  border-bottom: 1px solid var(--color-rule);
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  border-bottom: 1px solid var(--rule-on-ink);
 }
 .topbar-inner {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 12px 32px;
-  max-width: 1344px;
+  gap: 36px;
+  min-height: 63px;
+  max-width: 1264px;
   margin: 0 auto;
-  padding: 12px 32px;
+  padding: 0 32px;
 }
 .nav-links {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px 24px;
+  gap: 22px;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -730,46 +791,58 @@ code {
   line-height: 1.4;
 }
 .nav-links a {
+  display: block;
+  padding: 8px 0;
+  border-bottom: 2px solid transparent;
   text-decoration: none;
   white-space: nowrap;
-  text-underline-offset: 4px;
 }
-.nav-links a:hover,
-.nav-links a[data-current="true"] {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
+.nav-links a:hover {
+  border-bottom-color: var(--color-annotation-on-ink);
 }
 .nav-links a[data-current="true"] {
-  text-decoration-thickness: 2px;
+  border-bottom-color: var(--color-eye);
 }
-@media (max-width: 1023px) {
+@media (max-width: 1179px) {
+  .topbar {
+    position: static;
+  }
   .topbar-inner {
-    padding: 12px 20px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    padding: 14px 20px 10px;
+  }
+  .nav-links {
+    flex-wrap: wrap;
+    gap: 0 20px;
+  }
+  .nav-links a {
+    padding: 11px 0;
   }
 }
 
 .footer {
-  border-top: 1px solid var(--color-rule);
-  background: var(--color-paper);
+  background: var(--color-ink);
+  color: var(--color-paper);
 }
 .footer > .container {
-  padding-top: 40px;
+  padding-top: 56px;
   padding-bottom: 32px;
 }
 .footer-columns {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 5fr) repeat(3, minmax(0, 3fr));
+  gap: 24px;
 }
 .footer-col {
-  padding: 0 24px;
-  border-left: 1px solid var(--color-rule);
+  min-width: 0;
 }
-.footer-col:first-child {
-  padding-left: 0;
-  border-left: 0;
+.footer-list a {
+  text-decoration-color: transparent;
 }
-.footer-col:last-child {
-  padding-right: 0;
+.footer-list a:hover {
+  text-decoration-color: currentColor;
 }
 .footer-list {
   list-style: none;
@@ -789,23 +862,21 @@ code {
   flex-wrap: wrap;
   margin-top: 40px;
   padding-top: 16px;
-  border-top: 1px solid var(--color-rule);
-  font-size: 13px;
+  border-top: 1px solid var(--rule-on-ink);
+  font-size: 14px;
   line-height: 1.45;
-  color: var(--color-annotation-on-paper);
+  color: var(--color-annotation-on-ink);
 }
 @media (max-width: 1023px) {
   .footer-columns {
-    grid-template-columns: 1fr;
-  }
-  .footer-col {
-    padding: 20px 0;
-    border-left: 0;
-    border-top: 1px solid var(--color-rule);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 20px;
   }
   .footer-col:first-child {
-    padding-top: 0;
-    border-top: 0;
+    grid-column: 1 / -1;
+  }
+  .table-wrap {
+    padding: 4px 16px;
   }
 }
 
@@ -862,6 +933,6 @@ code {
   list-style: none;
   margin: 0;
   padding: 0;
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.6;
 }

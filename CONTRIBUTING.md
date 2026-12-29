@@ -30,13 +30,13 @@ Open an **add a model** issue. What we need:
 
 - The system, and how it is reached: a provider interface, a self-hosted OpenAI-compatible
   endpoint, a document service, or an HTTP endpoint speaking the generic contract in
-  `harness/src/entail_bench/adapters/http_endpoint.py`.
+  `harness/src/strictowl_bench/adapters/http_endpoint.py`.
 - Who pays for the interface cost of the run, and whether there is a rate limit that stops
   three runs over the full set.
 - The model version string the provider reports, or how to obtain it.
 
 If it speaks a shape the harness already knows, adding it is one row in
-`harness/src/entail_bench/data/models.yaml` naming an adapter and the environment variables
+`harness/src/strictowl_bench/data/models.yaml` naming an adapter and the environment variables
 it reads. A new provider shape is a subclass with `_build_request` and `_parse_response`;
 splitting those two is what lets the contract tests drive it from a recorded fixture with no
 network.
@@ -56,7 +56,7 @@ Pull requests to the harness, the generators, the scorers and the validators are
   every one of which is synthetic and labelled as such.
 - **Nothing in a test fixture may look like a result.** A fixture is not a measurement. If a
   reader could mistake a number in your fixture for a benchmark figure, change the number.
-- **Run the suite before you open the pull request**: `pip install 'entail-bench[dev]' &&
+- **Run the suite before you open the pull request**: `pip install 'strictowl-bench[dev]' &&
   pytest`, and for a dataset change, the dataset's own `validate.py`.
 - **Say what your change does to a published figure.** A change that cannot move any figure is
   a patch. A capability added without changing a score, such as a new adapter, is a minor
@@ -78,8 +78,8 @@ correction changes scores by construction.
 - No real data. Nothing scraped, nothing copied from a real document, no recording of a real
   person, no voice cloned from an identifiable person, and no partner material of any kind.
 - A ground-truth correction is a major dataset version. Say which items change and how many.
-- If a generated name, address or company name collides with a real entity, write to
-  hello@entailmentlabs.com. We remove the item in the next dataset version and record the
+- If a generated name, address or company name collides with a real entity, open an
+  issue that names the item. We remove the item in the next dataset version and record the
   removal in the changelog, without an argument about likelihood.
 
 ## What is out of scope

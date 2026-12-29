@@ -1,17 +1,19 @@
 import Link from "next/link";
 import { benchmarks } from "@/lib/data";
-import { EMAILS, MAIN_SITE_URL, REPO, REPO_PUBLISHED, REPO_URL, SUITE_LINKS } from "@/lib/site";
+import { Mark } from "@/components/Mark";
+import { ISSUES_URL, MAIN_SITE_URL, REPO, REPO_PUBLISHED, REPO_URL, SUITE_LINKS } from "@/lib/site";
 
 export function Footer() {
   const { charter, harness, generatedAt, sources } = benchmarks;
   return (
-    <footer className="footer">
+    <footer className="footer on-ink">
       <div className="container">
         <div className="grid12">
           <div className="wide footer-columns">
             <div className="footer-col">
               <p className="wordmark">
-                Entailment Labs <span className="qualifier">benchmarks</span>
+                <Mark size={30} />
+                Strict Owl <span className="qualifier">Bench</span>
               </p>
               <p className="note" style={{ marginTop: 12, maxWidth: "30ch" }}>
                 Four suites, published with the definitions, the data, the harness and the disputes process.
@@ -55,13 +57,13 @@ export function Footer() {
               <ul className="footer-list">
                 <li>
                   <a href={REPO_URL}>{REPO}</a>
-                  {REPO_PUBLISHED ? null : <span className="note"> — not published yet</span>}
+                  {REPO_PUBLISHED ? null : <span className="note">, not published yet</span>}
                 </li>
                 <li>
-                  <a href={MAIN_SITE_URL}>entailmentlabs.com</a>
+                  <a href={MAIN_SITE_URL}>Strict Owl</a>
                 </li>
                 <li>
-                  <a href={`mailto:${EMAILS.hello}`}>{EMAILS.hello}</a>
+                  <a href={ISSUES_URL}>Ask or correct something</a>
                 </li>
               </ul>
             </div>

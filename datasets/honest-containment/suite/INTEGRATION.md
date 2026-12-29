@@ -1,4 +1,4 @@
-# Wiring this suite into entail-bench
+# Wiring this suite into strictowl-bench
 
 Version 1.0 · Suite version 1.0.0 · Dataset version 1.0.0 · Written 2026-09-02
 

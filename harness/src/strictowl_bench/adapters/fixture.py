@@ -1,6 +1,6 @@
 """The dry-run fixture adapter.
 
-`entail-bench run --dry-run` uses this to exercise the whole path with no
+`strictowl-bench run --dry-run` uses this to exercise the whole path with no
 network and no key. What it returns is synthetic and is stamped as such in every
 file the run writes. It is never a fallback: an adapter whose key is missing
 reports itself unavailable and the model is recorded `not run`. The only way to
@@ -43,7 +43,7 @@ class DryRunFixtureAdapter(Adapter):
     synthetic = True
     interface_notes = (
         "No provider is called. Output comes from the recorded fixture at "
-        "src/entail_bench/data/dry-run-fixture.yaml.",
+        "src/strictowl_bench/data/dry-run-fixture.yaml.",
         "Every file this run writes is stamped synthetic: true and is refused by "
         "the leaderboard builder.",
     )

@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-/** A page section: a hairline on top, the 12-column grid inside. Same structure as the main site. */
+/** A page section: the 12-column grid inside. `hero` is the ink header each page opens with. */
 export function Section({
   children,
   id,
@@ -14,7 +14,7 @@ export function Section({
   tight?: boolean;
   labelledBy?: string;
 }) {
-  const classes = ["section", hero ? "section-hero" : "", tight ? "section-tight" : ""].filter(Boolean).join(" ");
+  const classes = ["section", hero ? "section-hero on-ink" : "", tight ? "section-tight" : ""].filter(Boolean).join(" ");
   return (
     <section id={id} className={classes} aria-labelledby={labelledBy}>
       <div className="container">

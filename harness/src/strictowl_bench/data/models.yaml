@@ -1,6 +1,6 @@
 # Model registry
 #
-# One row per system that can be scored. `entail-bench list-models` prints this
+# One row per system that can be scored. `strictowl-bench list-models` prints this
 # with each row's live availability.
 #
 # `model_id` is the identifier sent to the provider. It is deliberately left
@@ -112,20 +112,20 @@ models:
     adapter: http-endpoint
     provider: generic
     kind: pipeline
-    env_vars: [ENTAIL_HTTP_ENDPOINT_URL]
-    optional_env_vars: [ENTAIL_HTTP_ENDPOINT_TOKEN]
+    env_vars: [STRICTOWL_HTTP_ENDPOINT_URL]
+    optional_env_vars: [STRICTOWL_HTTP_ENDPOINT_TOKEN]
     price_key: http_endpoint
     note: >-
       Any IDP vendor, and our own pipeline. Same prompt, same pages, same
       scorer.
 
-  - name: entail-pipeline
+  - name: strictowl-pipeline
     adapter: http-endpoint
-    provider: Entailment Labs
+    provider: Strict Owl
     kind: pipeline
-    env_vars: [ENTAIL_HTTP_ENDPOINT_URL]
-    optional_env_vars: [ENTAIL_HTTP_ENDPOINT_TOKEN]
-    price_key: entail_pipeline
+    env_vars: [STRICTOWL_HTTP_ENDPOINT_URL]
+    optional_env_vars: [STRICTOWL_HTTP_ENDPOINT_TOKEN]
+    price_key: strictowl_pipeline
     note: >-
       Our own pipeline, scored by the same harness from the same commit with the
       same prompts on the same data, and printed in the same table with no

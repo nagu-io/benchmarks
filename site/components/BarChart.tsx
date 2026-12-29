@@ -16,11 +16,11 @@ export type Bar = {
   note?: string;
 };
 
-const PAPER = "#E4E8EA";
+const PAPER = "#FFFFFF";
 const INK = "#1C2329";
 const YELLOW = "#F5E9A0";
 const RED = "#B8321A";
-const RULE = "#B7BEC3";
+const RULE = "#CBD2D6";
 
 export function BarChart({
   title,

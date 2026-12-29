@@ -44,7 +44,7 @@ export function Reproduce({ suite }: { suite: Suite }) {
           <ul className="prose-list">
             {reproduce.documents.map((d) => (
               <li key={d.path}>
-                <a href={repoPath(d.path)}>{d.title}</a> — <code>{d.path}</code>
+                <a href={repoPath(d.path)}>{d.title}</a>, <code>{d.path}</code>
                 {d.headings.length > 0 ? <span className="note"> · {d.headings.slice(0, 6).join(" · ")}</span> : null}
               </li>
             ))}

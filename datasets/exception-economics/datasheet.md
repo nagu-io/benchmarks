@@ -35,7 +35,7 @@ govern everything here.
 
 **Who created it and who funded it?**
 
-Entailment Labs, for its own benchmark programme. No external funding, no sponsorship
+Strict Owl, for its own benchmark programme. No external funding, no sponsorship
 and no paid placement (charter 5.7).
 
 ---
@@ -209,15 +209,15 @@ archive.
 
 ## Maintenance
 
-Maintained by the benchmark owner named in `charter/methodology.md`. Contact
-`hello@entailmentlabs.com`.
+Maintained by the benchmark owner named in `charter/methodology.md`. Contact: an
+issue in the public repository.
 
 Versioning follows charter section 7. A ground-truth correction is always a major
 dataset version, because it changes scores by construction. Superseded results stay
 published and marked superseded, with a changelog entry saying what changed.
 
-Where a generated company or person name collides with a real entity, the route is
-`hello@entailmentlabs.com`. The item is removed in the next dataset version and the
+Where a generated company or person name collides with a real entity, the route is an
+issue in the public repository. The item is removed in the next dataset version and the
 removal is recorded, without argument about likelihood (charter 6.4).
 
 ---

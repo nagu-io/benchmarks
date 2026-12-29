@@ -19,7 +19,7 @@ SYNTHETIC_BANNER = (
     "> **This is a dry run over a recorded synthetic fixture. It is not a "
     "result.**\n>\n"
     "> No model was called. Every figure below is an artefact of the fixed "
-    "arithmetic cycle in `src/entail_bench/data/dry-run-fixture.yaml` and of "
+    "arithmetic cycle in `src/strictowl_bench/data/dry-run-fixture.yaml` and of "
     "nothing else. It measures no system, ours or anyone's. It exists to prove "
     "the harness runs end to end. Nothing here may be quoted, charted outside "
     "this folder, or entered into a leaderboard.\n"
@@ -165,7 +165,7 @@ def write_report(
     add("## Reproduce")
     add("")
     add("```bash")
-    add(provenance.get("command", "entail-bench run --suite messy-scan"))
+    add(provenance.get("command", "strictowl-bench run --suite messy-scan"))
     add("```")
     add("")
 

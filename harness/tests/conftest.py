@@ -13,8 +13,8 @@ from pathlib import Path
 
 import pytest
 
-from entail_bench.dataset import Document, load_dataset
-from entail_bench.scoring import ScoringSettings
+from strictowl_bench.dataset import Document, load_dataset
+from strictowl_bench.scoring import ScoringSettings
 
 FIXTURES = Path(__file__).parent / "fixtures"
 TINY = FIXTURES / "tiny-dataset"
@@ -23,7 +23,7 @@ HARNESS_ROOT = Path(__file__).resolve().parents[1]
 # The tiny dataset's page images are generated, not committed: this repository
 # carries no binary files. See tests/fixtures/tiny-dataset/make-pages.py.
 _spec = importlib.util.spec_from_file_location(
-    "entail_bench_make_pages", TINY / "make-pages.py"
+    "strictowl_bench_make_pages", TINY / "make-pages.py"
 )
 _MAKE_PAGES = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(_MAKE_PAGES)
@@ -40,7 +40,7 @@ def no_provider_keys(monkeypatch):
     for name in list(os.environ):
         if any(token in name.upper() for token in (
             "OPENAI", "ANTHROPIC", "GOOGLE", "MISTRAL", "AWS", "AZURE",
-            "ENTAIL_HTTP", "LOCAL_OPENAI",
+            "STRICTOWL_HTTP", "LOCAL_OPENAI",
         )):
             monkeypatch.delenv(name, raising=False)
     yield

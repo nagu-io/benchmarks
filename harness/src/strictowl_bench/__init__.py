@@ -1,4 +1,4 @@
-"""entail-bench — the Entailment Labs benchmark harness.
+"""strictowl-bench — the Strict Owl benchmark harness.
 
 Metric definitions come from `10-benchmarks/charter/methodology.md`. Where this
 code and that document disagree, the document wins and this code is a defect.

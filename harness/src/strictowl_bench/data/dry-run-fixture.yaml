@@ -1,6 +1,6 @@
 # Recorded dry-run fixture — SYNTHETIC, NOT A RESULT
 #
-# This file drives `entail-bench run --dry-run`. Its purpose is to exercise the
+# This file drives `strictowl-bench run --dry-run`. Its purpose is to exercise the
 # whole path — prompt rendering, adapter contract, parsing, scoring, queue,
 # calibration, cost, latency, charts, report — with no network and no key.
 #

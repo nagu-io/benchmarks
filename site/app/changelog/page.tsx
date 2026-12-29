@@ -70,7 +70,7 @@ export default function Page() {
                   </th>
                   <td>{charter.version ?? "not set"}</td>
                   <td className="not-run">not published</td>
-                  <td className="not-run">none — first version</td>
+                  <td className="not-run">none, first version</td>
                 </tr>
                 <tr>
                   <th scope="row" style={{ fontWeight: 400 }}>
@@ -78,15 +78,15 @@ export default function Page() {
                   </th>
                   <td>{clauses.version ?? "not set"}</td>
                   <td className="not-run">not published</td>
-                  <td className="not-run">none — first version</td>
+                  <td className="not-run">none, first version</td>
                 </tr>
                 <tr>
                   <th scope="row" style={{ fontWeight: 400 }}>
-                    Harness, entail-bench
+                    Harness, strictowl-bench
                   </th>
                   <td>{harness.version ?? "not set"}</td>
                   <td className="not-run">not published</td>
-                  <td className="not-run">none — first version</td>
+                  <td className="not-run">none, first version</td>
                 </tr>
                 {suites.map((s) => (
                   <tr key={s.slug}>
@@ -97,7 +97,7 @@ export default function Page() {
                       {s.dataset.present ? s.dataset.version : "not a dataset"}
                     </td>
                     <td className="not-run">not published</td>
-                    <td className="not-run">none — first version</td>
+                    <td className="not-run">none, first version</td>
                   </tr>
                 ))}
               </tbody>
@@ -147,7 +147,7 @@ export default function Page() {
           </div>
         </Reading>
         <Rail label={`Charter ${charter.version}, sections 7 and 8`}>
-          <div className="doc" style={{ fontSize: 13, lineHeight: 1.45 }}>
+          <div className="doc" style={{ fontSize: 14, lineHeight: 1.45 }}>
             <Blocks blocks={cadenceBlocks} tableLabel="Cadence" />
           </div>
         </Rail>

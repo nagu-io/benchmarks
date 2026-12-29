@@ -33,6 +33,7 @@ class ScoringSettings:
     confidence_threshold: float = 0.85
     calibration_bins: int = 10
     audit_rate: float = 0.0
+    # A fixed string, not a name: changing it changes which documents the audit draws.
     audit_seed: str = "entail-bench"
     currency_required: bool = True
     numeric_tolerance: str | None = None

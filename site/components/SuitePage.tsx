@@ -29,8 +29,8 @@ export function SuitePage({ slug }: { slug: string }) {
   const isDay60 = slug === "day-60";
   const unitNoun = s.dataset.unitPlural ?? "items";
   const leaderboardCaption = isDay60
-    ? `${s.name} — deployments exercised against the published rubric, scored 0 to 100`
-    : `${s.name} — every system scored by the same harness, from the same commit, on the same data`;
+    ? `${s.name}: deployments exercised against the published rubric, scored 0 to 100`
+    : `${s.name}: every system scored by the same harness, from the same commit, on the same data`;
   const verbatim = s.results.rows.filter((r) => (r.reasonFull?.length ?? 0) > 0);
   const chartEmpty = isDay60
     ? `Nothing to plot. No deployment has been exercised, so there is no Day-60 score to draw. Charter 10.4: a chart with no run renders an empty state, not example bars.`

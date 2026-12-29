@@ -44,7 +44,7 @@ SYSTEMS_NOT_RUN = [
     "Mistral (latest)",
     "Open model A",
     "Open model B",
-    "Entailment Labs pipeline",
+    "Strict Owl pipeline",
 ]
 NOT_RUN_REASON = ("not run — no model interface key and no reachable model interface "
                   "in the build environment")

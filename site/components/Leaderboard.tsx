@@ -89,7 +89,7 @@ export function Leaderboard({
       }
     }
     values.status = r.status;
-    text.status = r.reason ? `${r.status} — ${r.reason}` : r.status;
+    text.status = r.reason ? `${r.status}: ${r.reason}` : r.status;
     muted.push("status");
     return { id: r.id, values, text, muted };
   });
@@ -126,7 +126,7 @@ export function Leaderboard({
             <option value="all">Every tier</option>
             {tiers.map((t) => (
               <option key={t.key} value={t.key}>
-                {t.count === null ? t.label : `${t.label} — ${t.count.toLocaleString("en-GB")} ${unitPlural}`}
+                {t.count === null ? t.label : `${t.label}, ${t.count.toLocaleString("en-GB")} ${unitPlural}`}
               </option>
             ))}
           </select>
@@ -145,7 +145,7 @@ export function Leaderboard({
             <option value="all">{noLanguageDimension ? "Not applicable" : "Every language"}</option>
             {languages.map((l) => (
               <option key={l.key} value={l.key}>
-                {l.count === null ? l.label : `${l.label} — ${l.count.toLocaleString("en-GB")} ${unitPlural}`}
+                {l.count === null ? l.label : `${l.label}, ${l.count.toLocaleString("en-GB")} ${unitPlural}`}
               </option>
             ))}
           </select>

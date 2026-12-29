@@ -34,7 +34,7 @@ const plexCondensed = localFont({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: SITE_NAME, template: `%s — ${SITE_NAME}` },
+  title: { default: SITE_NAME, template: `%s | ${SITE_NAME}` },
   description: DEFAULT_DESCRIPTION,
   applicationName: SITE_NAME,
   robots: { index: true, follow: true },
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#E4E8EA",
+  themeColor: "#1C2329",
   colorScheme: "light",
   width: "device-width",
   initialScale: 1,

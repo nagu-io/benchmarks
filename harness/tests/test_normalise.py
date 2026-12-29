@@ -7,8 +7,8 @@ from decimal import Decimal
 
 import pytest
 
-from entail_bench import normalise as N
-from entail_bench.fieldrules import load_field_rules
+from strictowl_bench import normalise as N
+from strictowl_bench.fieldrules import load_field_rules
 
 
 @pytest.fixture

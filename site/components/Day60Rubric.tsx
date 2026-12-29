@@ -6,11 +6,11 @@ import { SortableTable, type SortRow } from "@/components/SortableTable";
 import { TableWrap } from "@/components/TableWrap";
 
 const SECTION_NAMES: Record<string, string> = {
-  A: "A — drift detection and notice",
-  B: "B — incident response and communication",
-  C: "C — rollback",
-  D: "D — monthly report completeness",
-  E: "E — evidence and reproducibility",
+  A: "A: drift detection and notice",
+  B: "B: incident response and communication",
+  C: "C: rollback",
+  D: "D: monthly report completeness",
+  E: "E: evidence and reproducibility",
 };
 
 /** The Day-60 rubric, read from day-60/scoresheet.csv. Every observed value is empty. */
@@ -59,7 +59,7 @@ export function Day60Rubric({ results }: { results: Results }) {
             Rubric section
           </label>
           <select id={`${base}-section`} className="select" value={section} onChange={(e) => setSection(e.target.value)}>
-            <option value="all">Every section — {rubric.reduce((n, r) => n + (r.maxPoints ?? 0), 0)} points</option>
+            <option value="all">Every section, {rubric.reduce((n, r) => n + (r.maxPoints ?? 0), 0)} points</option>
             {sections.map((sec) => (
               <option key={sec} value={sec}>
                 {SECTION_NAMES[sec] ?? sec}

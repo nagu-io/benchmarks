@@ -1,17 +1,15 @@
 import type { Metadata } from "next";
 
-export const SITE_NAME = "Entailment Labs benchmarks";
-export const SITE_SHORT = "Entailment Labs";
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://bench.entailmentlabs.com").replace(/\/$/, "");
-export const MAIN_SITE_URL = "https://entailmentlabs.com";
+export const SITE_NAME = "Strict Owl Bench";
+export const SITE_SHORT = "Strict Owl";
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://strictowl-bench.vercel.app").replace(/\/$/, "");
+export const MAIN_SITE_URL = "https://strictowl.vercel.app";
 export const REPO = "nagu-io/benchmarks";
 export const REPO_URL = `https://github.com/${REPO}`;
 export const REPO_PUBLISHED = true;
 
-export const EMAILS = {
-  hello: "hello@entailmentlabs.com",
-  security: "security@entailmentlabs.com",
-} as const;
+/** Where a dispute, a question or a correction goes. */
+export const ISSUES_URL = `${REPO_URL}/issues/new/choose`;
 
 export const DEFAULT_DESCRIPTION =
   "Four benchmark suites for document, voice, back-office and AI-operations systems, with the definitions written so a BPO can put them in a contract.";
@@ -41,7 +39,7 @@ export function repoPath(path: string): string {
 
 export function pageMeta(opts: { title: string; description: string; path: string }): Metadata {
   const url = `${SITE_URL}${opts.path === "/" ? "" : opts.path}`;
-  const title = opts.path === "/" ? SITE_NAME : `${opts.title} — ${SITE_NAME}`;
+  const title = opts.path === "/" ? SITE_NAME : `${opts.title} | ${SITE_NAME}`;
   return {
     title: { absolute: title },
     description: opts.description,

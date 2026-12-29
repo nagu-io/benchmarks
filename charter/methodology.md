@@ -1,6 +1,6 @@
 # Benchmark charter and methodology
 
-Owner: Benchmark owner, Entailment Labs (placeholder name)
+Owner: Benchmark owner, Strict Owl
 Charter version 1.0.0
 Written 2026-09-02
 Applies to: Messy Scan, Honest Containment, Exception Economics, Day-60

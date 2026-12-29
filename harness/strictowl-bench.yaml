@@ -1,6 +1,6 @@
-# entail-bench configuration for this repository.
+# strictowl-bench configuration for this repository.
 #
-# `entail-bench` picks this up when it is run from harness/. A partner copies
+# `strictowl-bench` picks this up when it is run from harness/. A partner copies
 # config.example.yaml instead and points `dataset` at their own documents.
 
 suite: messy-scan
@@ -28,12 +28,13 @@ models:
   - name: azure-document-intelligence
     model_id: prebuilt-document
   - name: google-document-ai
-  - name: entail-pipeline
+  - name: strictowl-pipeline
 
 scoring:
   confidence_threshold: 0.85
   calibration_bins: 10
   audit_rate: 0.0
+  # A fixed string, not a name. Changing it changes which documents the audit draws.
   audit_seed: entail-bench
   currency_required: true
   numeric_tolerance: null

@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 /**
- * bench.entailmentlabs.com is a static site. Nothing on it needs a server: every
+ * This is a static site. Nothing on it needs a server: every
  * figure is read from the repository root by `scripts/build-data.mjs` before the
  * build, and every page is prerendered from that one file. So `output: export`.
  *

@@ -56,7 +56,7 @@ body:
     attributes:
       label: Which adapter does it need
       description: >-
-        `harness/src/entail_bench/data/models.yaml` lists the adapters that exist. If it
+        `harness/src/strictowl_bench/data/models.yaml` lists the adapters that exist. If it
         speaks a shape one of them already knows, adding it is a single row in that file.
       options:
         - An existing adapter — OpenAI-compatible chat completions
@@ -104,7 +104,7 @@ body:
         sees its rows only through the pre-publication notice, at the same time as everyone
         else. Notice is not approval.
       options:
-        - Entailment Labs, from its own budget
+        - Strict Owl, from its own budget
         - The vendor is offering to fund its own rows
         - A third party is offering to fund it
         - Unknown

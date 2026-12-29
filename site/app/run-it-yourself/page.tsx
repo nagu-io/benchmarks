@@ -32,7 +32,7 @@ export default function Page() {
             systems in a table.
           </p>
         </Reading>
-        <Rail label={`entail-bench ${harness.version ?? "not set"}`}>
+        <Rail label={`strictowl-bench ${harness.version ?? "not set"}`}>
           <p>
             Python package, MIT licensed, in <code>{harness.readmePath}</code>. No key is stored in it, or anywhere else
             in it: each adapter names the environment variable it reads.
@@ -42,7 +42,7 @@ export default function Page() {
             {REPO_PUBLISHED ? null : (
               <>
                 {" "}
-                — the public repository <a href={REPO_URL}>{REPO_URL.replace("https://", "")}</a> is not created yet, so
+                The public repository <a href={REPO_URL}>{REPO_URL.replace("https://", "")}</a> is not created yet, so
                 that link does not resolve.
               </>
             )}
@@ -56,7 +56,7 @@ export default function Page() {
           <TableWrap label="Adapters in the harness registry">
             <table className="table">
               <caption>
-                Read from <code>harness/src/entail_bench/data/models.yaml</code>. Charter 5.6: our own pipeline goes
+                Read from <code>harness/src/strictowl_bench/data/models.yaml</code>. Charter 5.6: our own pipeline goes
                 through the same adapter interface as anyone else&apos;s and appears in the same table.
               </caption>
               <thead>
@@ -126,7 +126,7 @@ export default function Page() {
                     <td className={s.reproduce.commands.length ? undefined : "not-run"}>
                       {s.reproduce.commands.length
                         ? `${s.reproduce.commands.length} command blocks`
-                        : "none — this suite is a scripted exercise run by a person, not a command"}
+                        : "none: this suite is a scripted exercise run by a person, not a command"}
                     </td>
                   </tr>
                 ))}

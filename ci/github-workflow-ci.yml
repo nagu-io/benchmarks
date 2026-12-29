@@ -79,10 +79,10 @@ jobs:
       - name: CLI smoke test
         working-directory: harness
         run: |
-          entail-bench --version
-          entail-bench list-models
-          # Reads entail-bench.yaml from the working directory and calls nothing.
-          entail-bench validate-config
+          strictowl-bench --version
+          strictowl-bench list-models
+          # Reads strictowl-bench.yaml from the working directory and calls nothing.
+          strictowl-bench validate-config
 
   datasets:
     name: Dataset validation, no network
@@ -243,7 +243,7 @@ jobs:
         run: |
           set +e
           # A key-shaped string committed by accident, and the internal working-tree path.
-          hits=$(grep -rEn "(sk-[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|EntailmentLabs/(0[0-9]|99)-)" \
+          hits=$(grep -rEn "(sk-[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|[A-Za-z-]+[Ll]abs/(0[0-9]|10|99)-)" \
                  --exclude-dir=.git . )
           if [ -n "$hits" ]; then
             echo "$hits"

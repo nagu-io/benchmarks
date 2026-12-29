@@ -1,6 +1,6 @@
-# entail-bench
+# strictowl-bench
 
-The evaluation harness for the Entailment Labs benchmark suites. Messy Scan is implemented; the other three suites in `../charter/methodology.md` are not built yet.
+The evaluation harness for the Strict Owl benchmark suites. Messy Scan is implemented; the other three suites in `../charter/methodology.md` are not built yet.
 
 It scores a large language model, a document service and a partner's own pipeline through one interface, with one prompt and one scorer, so the rows in a table are comparable. Metric definitions come from `../charter/methodology.md` and that document wins wherever this code and it disagree.
 
@@ -26,8 +26,8 @@ If your Python is managed by the system package manager, add `--break-system-pac
 Check it:
 
 ```bash
-entail-bench --version
-entail-bench list-models
+strictowl-bench --version
+strictowl-bench list-models
 ```
 
 `list-models` prints every system the harness can score, the environment variable each one reads, and whether it is available right now. A model whose variable is absent shows `not run` with the reason. No key is stored in this package.
@@ -65,14 +65,14 @@ One line of `ground-truth.jsonl` per document. The minimum is `doc_id`, `schema`
 }
 ```
 
-Field types the scorer knows: `identifier`, `string`, `date`, `money`, `rate`, `number`, `bool`, `enum`, `line_items`. The match rule each type gets is in `src/entail_bench/data/field-rules.yaml`, which is published with the harness so you can check which rule scored which field.
+Field types the scorer knows: `identifier`, `string`, `date`, `money`, `rate`, `number`, `bool`, `enum`, `line_items`. The match rule each type gets is in `src/strictowl_bench/data/field-rules.yaml`, which is published with the harness so you can check which rule scored which field.
 
 `tier` and `languages` drive the per-tier and per-language breakdowns. If your documents have no tiers, leave `tier` out and the breakdown collapses to one row.
 
 ### 3. Point the harness at it
 
 ```bash
-cp config.example.yaml entail-bench.yaml
+cp config.example.yaml strictowl-bench.yaml
 ```
 
 Edit two lines:
@@ -87,7 +87,7 @@ Or skip the file and pass `--dataset ./their-folder` on the command line.
 ### 4. Check it before you spend anything
 
 ```bash
-entail-bench validate-config
+strictowl-bench validate-config
 ```
 
 This reads your dataset, counts the documents, prints the tier and language mix, hashes the prompt, and tells you which models are available and which will be recorded `not run`. It calls nothing.
@@ -95,7 +95,7 @@ This reads your dataset, counts the documents, prints the tier and language mix,
 Then prove the whole path runs, with no network and no key:
 
 ```bash
-entail-bench run --dry-run --dataset ./their-folder --runs 3
+strictowl-bench run --dry-run --dataset ./their-folder --runs 3
 ```
 
 That writes a full report from a recorded synthetic fixture. Read it. Every table you will get from a real run is in it, and every figure in it is an artefact of the fixture, not a measurement.
@@ -106,7 +106,7 @@ Set the key for the model you want, as an environment variable. Then:
 
 ```bash
 export OPENAI_API_KEY=...
-entail-bench run --suite messy-scan --model openai --model-id <the model you are scoring> \
+strictowl-bench run --suite messy-scan --model openai --model-id <the model you are scoring> \
   --dataset ./their-folder --runs 3 --max-spend 25.00
 ```
 
@@ -129,9 +129,9 @@ Open `report.md`. That is the deliverable.
 ### 6. Re-score or rebuild without paying again
 
 ```bash
-entail-bench score  --run-dir results/messy-scan-v1.0.0/openai/<timestamp> --threshold 0.9
-entail-bench report --run-dir results/messy-scan-v1.0.0/openai/<timestamp>
-entail-bench report --suite-dir results/messy-scan-v1.0.0        # index across models
+strictowl-bench score  --run-dir results/messy-scan-v1.0.0/openai/<timestamp> --threshold 0.9
+strictowl-bench report --run-dir results/messy-scan-v1.0.0/openai/<timestamp>
+strictowl-bench report --suite-dir results/messy-scan-v1.0.0        # index across models
 ```
 
 Raw responses are retained, so a disputed figure can be re-scored at a different threshold without re-running the model.
@@ -153,8 +153,8 @@ Every adapter reads its credential from an environment variable. When the variab
 | `aws-textract` | Textract AnalyzeDocument | `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` | `AWS_REGION`, `AWS_SESSION_TOKEN` |
 | `azure-document-intelligence` | Azure AI Document Intelligence | `AZURE_DOCUMENT_INTELLIGENCE_ENDPOINT`, `AZURE_DOCUMENT_INTELLIGENCE_KEY` | — |
 | `google-document-ai` | Google Document AI | `GOOGLE_APPLICATION_CREDENTIALS`, `GOOGLE_DOCAI_PROCESSOR` | `GOOGLE_DOCAI_PROJECT`, `GOOGLE_DOCAI_LOCATION` |
-| `http-endpoint` | Any IDP vendor, over HTTP | `ENTAIL_HTTP_ENDPOINT_URL` | `ENTAIL_HTTP_ENDPOINT_TOKEN` |
-| `entail-pipeline` | Our own pipeline, same adapter | `ENTAIL_HTTP_ENDPOINT_URL` | `ENTAIL_HTTP_ENDPOINT_TOKEN` |
+| `http-endpoint` | Any IDP vendor, over HTTP | `STRICTOWL_HTTP_ENDPOINT_URL` | `STRICTOWL_HTTP_ENDPOINT_TOKEN` |
+| `strictowl-pipeline` | Our own pipeline, same adapter | `STRICTOWL_HTTP_ENDPOINT_URL` | `STRICTOWL_HTTP_ENDPOINT_TOKEN` |
 | `dry-run-fixture` | Recorded synthetic fixture | none | — |
 
 For a self-hosted server the required variable is the base URL, because that is the piece without which the adapter cannot run; a key is optional, since a local server often has none.
@@ -162,15 +162,15 @@ For a self-hosted server the required variable is the base URL, because that is 
 Two adapters need a client package that is not installed by default:
 
 ```bash
-pip install 'entail-bench[aws]'    # boto3, for Textract
-pip install 'entail-bench[gcp]'    # google-cloud-documentai
+pip install 'strictowl-bench[aws]'    # boto3, for Textract
+pip install 'strictowl-bench[gcp]'    # google-cloud-documentai
 ```
 
 Without them the adapter reports itself unavailable with that reason, which is recorded as `not run` in the same way.
 
 ### Scoring your own pipeline, or any IDP vendor
 
-`http-endpoint` posts the same prompt and the same page images to a URL of yours and scores the reply by exactly the code that scores a hosted model. The contract is at the top of `src/entail_bench/adapters/http_endpoint.py`. In short: you receive `{doc_id, doc_type, doc_subtype, page_count, schema, prompt, pages[]}` and reply with `{fields, confidence}`, optionally with `model_version`, `pages_billed` and `tokens`.
+`http-endpoint` posts the same prompt and the same page images to a URL of yours and scores the reply by exactly the code that scores a hosted model. The contract is at the top of `src/strictowl_bench/adapters/http_endpoint.py`. In short: you receive `{doc_id, doc_type, doc_subtype, page_count, schema, prompt, pages[]}` and reply with `{fields, confidence}`, optionally with `model_version`, `pages_billed` and `tokens`.
 
 ---
 
@@ -200,7 +200,7 @@ One shared normalisation function, applied identically to every system's output.
 - **Free text:** scored under a stated tolerance rule and **reported separately** from the exact and normalised classes, as the charter requires. The rule is printed in every report.
 - **Absent fields:** a field the ground truth marks absent is correct only if the system returns an explicit null or empty value. A key the system omitted is not.
 
-Field-name to class mapping, the excluded line-item cells and the cross-field validation rules are in `src/entail_bench/data/field-rules.yaml`. The shared key-alias table, which maps a vendor's own field names onto your schema and is applied to every system identically, is in `src/entail_bench/data/field-aliases.yaml`.
+Field-name to class mapping, the excluded line-item cells and the cross-field validation rules are in `src/strictowl_bench/data/field-rules.yaml`. The shared key-alias table, which maps a vendor's own field names onto your schema and is applied to every system identically, is in `src/strictowl_bench/data/field-aliases.yaml`.
 
 ### The review queue
 
@@ -259,7 +259,7 @@ A chart for a model that was not run renders an explicit empty state reading "no
 ## Tests
 
 ```bash
-pip install 'entail-bench[dev]'
+pip install 'strictowl-bench[dev]'
 pytest
 ```
 
@@ -271,7 +271,7 @@ Every fixture in `tests/fixtures/` is synthetic and is labelled as such in `test
 
 ## Adding a model
 
-Add a row to `src/entail_bench/data/models.yaml` naming an adapter and the environment variables it reads. If it speaks an existing shape — OpenAI chat completions, or the generic HTTP contract — that is the whole change. A new provider shape is a subclass with `_build_request` and `_parse_response`; splitting those two is what lets the contract tests drive it from a recorded fixture with no network.
+Add a row to `src/strictowl_bench/data/models.yaml` naming an adapter and the environment variables it reads. If it speaks an existing shape — OpenAI chat completions, or the generic HTTP contract — that is the whole change. A new provider shape is a subclass with `_build_request` and `_parse_response`; splitting those two is what lets the contract tests drive it from a recorded fixture with no network.
 
 Adding an adapter is a minor harness version. Changing a scoring rule, the field-rules file or the alias table can move a figure, so it is a major version (charter 7.1).
 

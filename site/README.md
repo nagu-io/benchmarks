@@ -1,7 +1,7 @@
-# bench.entailmentlabs.com
+# Strict Owl Bench: the site
 
-The benchmark site: the source of the pages at bench.entailmentlabs.com. Next.js 15,
-TypeScript strict, Tailwind v4 on the Entailment Labs brand tokens, IBM Plex through
+The benchmark site: the source of the pages at strictowl-bench.vercel.app. Next.js 15,
+TypeScript strict, Tailwind v4 on the Strict Owl brand tokens, IBM Plex through
 `@fontsource` at the versions the marketing site pins. Static export: nothing on the site
 needs a server.
 
@@ -63,7 +63,7 @@ directions, because it is not a low score.
 
 `BarChart` draws the three marks: a yellow fill for the share the machine carried, a 2px red
 stroke under the share a person had to touch, rule-grey hairlines for the frame. Review red
-is a mark and never a fill under the Entailment Labs brand rules, so the reviewed share is an
+is a mark and never a fill under the Strict Owl brand rules, so the reviewed share is an
 underline rather than a block of colour.
 
 ## Deployment
@@ -76,9 +76,9 @@ The site is deployed from this directory on every push to `main`, with the proje
 directory set to `site`. The build runs `pnpm build`, which regenerates the data first, so a
 deployed page can never be older than the results files in this repository.
 
-The `bench.entailmentlabs.com` name is not connected yet: DNS and the certificate are open
-items, and until they are done the site answers on its Vercel address. `lib/site.ts` names
-the eventual host, and `NEXT_PUBLIC_SITE_URL` overrides it.
+The site answers on `strictowl-bench.vercel.app`. `vercel.json` sends a visitor on the address it had
+before to the same page there. `lib/site.ts` holds the name and the address, and `NEXT_PUBLIC_SITE_URL`
+overrides the address.
 
 ## What is still missing
 
