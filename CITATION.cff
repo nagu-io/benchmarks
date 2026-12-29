@@ -21,7 +21,7 @@ authors:
     country: IN
     website: "https://conclusionlabs.vercel.app"
 repository-code: "https://github.com/nagu-io/benchmarks"
-url: "https://conclusion-bench.vercel.app"
+url: "https://conclusionlabs.vercel.app/benchmarks"
 license: CC-BY-4.0
 license-url: "https://creativecommons.org/licenses/by/4.0/legalcode"
 version: 1.0.0

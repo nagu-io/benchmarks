@@ -11,7 +11,7 @@ contact_links:
       Open an issue that names the item. We remove the item in the next dataset version and record the removal in
       the changelog, without an argument about likelihood.
   - name: The methodology, in full
-    url: https://conclusion-bench.vercel.app/methodology
+    url: https://conclusionlabs.vercel.app/benchmarks/methodology
     about: >-
       Every metric with its formula, numerator, denominator and exclusions; the tier schemes;
       the neutrality rules; the limitations. Most questions are answered here.

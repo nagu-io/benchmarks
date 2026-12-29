@@ -11,7 +11,7 @@ exclusions and a contract sentence. `charter/contract-clauses.md` turns each one
 language.
 
 Data is CC BY 4.0. Code is MIT. Leaderboards, definitions and the disputes log are at
-[conclusion-bench.vercel.app](https://conclusion-bench.vercel.app).
+[conclusionlabs.vercel.app/benchmarks](https://conclusionlabs.vercel.app/benchmarks).
 
 ---
 

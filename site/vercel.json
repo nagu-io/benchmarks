@@ -1,17 +1,11 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "",
+  "outputDirectory": "public",
   "redirects": [
-    {
-      "source": "/:path*",
-      "has": [{ "type": "host", "value": "entailment-benchmarks.vercel.app" }],
-      "destination": "https://conclusion-bench.vercel.app/:path*",
-      "permanent": false
-    },
-    {
-      "source": "/:path*",
-      "has": [{ "type": "host", "value": "strictowl-bench.vercel.app" }],
-      "destination": "https://conclusion-bench.vercel.app/:path*",
-      "permanent": false
-    }
+    { "source": "/", "destination": "https://conclusionlabs.vercel.app/benchmarks", "permanent": false },
+    { "source": "/:path*", "destination": "https://conclusionlabs.vercel.app/benchmarks/:path*", "permanent": false }
   ]
 }

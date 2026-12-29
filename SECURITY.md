@@ -29,7 +29,7 @@ the changelog if you want that, and we will not credit you if you do not.
   particular anything that would cause it to leak a key it reads from the environment, write
   outside its output directory, or execute content from a dataset or a provider response.
 - The dataset generators, validators, scorers and drift simulators under `datasets/`.
-- The published site at conclusion-bench.vercel.app.
+- The published site at conclusionlabs.vercel.app/benchmarks.
 - Anything in this repository that would let a contributor's pull request run code in our CI
   with access to a secret.
 

@@ -1,13 +1,13 @@
 /**
- * build-data.mjs — the only place this site gets a number from.
+ * build-data.mjs — the only place the published benchmark pages get a number from.
  *
  * It reads the repository root (charter, datasets, harness, results, day-60) and writes
- * `data/benchmarks.json`. Every page is prerendered from that file. Nothing in `app/`
- * or `components/` contains a figure, and nothing here invents one: a value that is not
+ * `data/benchmarks.json`. Every page is prerendered from that file. No page contains a
+ * figure of its own, and nothing here invents one: a value that is not
  * present in a source file is emitted as null and rendered as "not run" with the reason
  * the source gives, per charter 3.1.8.
  *
- * Run by `pnpm build` (prebuild) and `pnpm dev` (predev). Never edit data/benchmarks.json.
+ * Run it with `node scripts/build-data.mjs`. Never edit data/benchmarks.json.
  */
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
@@ -69,8 +69,8 @@ function slugify(text) {
 /**
  * Markdown to a block list. Handles the subset the charter, the reproduce files and
  * the dataset READMEs actually use: ATX headings, paragraphs, GFM tables, fenced code,
- * blockquotes, and `-` / `1.` lists. Inline markup is left in the text and rendered by
- * components/Markdown.tsx.
+ * blockquotes, and `-` / `1.` lists. Inline markup is left in the text for the
+ * page to render.
  */
 function toBlocks(md) {
   const lines = md.replace(/\r\n/g, "\n").split("\n");
