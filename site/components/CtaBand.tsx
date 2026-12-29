@@ -6,13 +6,11 @@ export function CtaBand() {
   return (
     <section className="cta" aria-label="Next steps">
       <div className="container">
-        <div className="cta-box on-ink">
-          <div>
-            <p className="heading cta-title">Score a system on your own documents.</p>
-            <p className="lead">The harness is open, and it treats your folder the way it treats ours.</p>
-          </div>
+        <div className="cta-box">
+          <p className="heading cta-title">Score a system on your own documents.</p>
+          <p className="lead">The harness is open, and it treats your folder the way it treats ours.</p>
           <div className="hero-actions">
-            <Link href="/run-it-yourself" className="btn btn-signal">
+            <Link href="/run-it-yourself" className="btn btn-ink">
               Run it yourself
             </Link>
             <a href={`${MAIN_SITE_URL}/start`} className="btn btn-line">

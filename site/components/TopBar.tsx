@@ -30,7 +30,7 @@ export function TopBar() {
   }, [open]);
 
   return (
-    <header className="topbar on-ink">
+    <header className="topbar">
       <div className="topbar-inner">
         <Link href="/" className="wordmark">
           <Wordmark />

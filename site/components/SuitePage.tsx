@@ -10,6 +10,7 @@ import { PromptHashes, Provenance } from "@/components/Provenance";
 import { ReferencePolicy } from "@/components/ReferencePolicy";
 import { Reproduce } from "@/components/Reproduce";
 import { Section, SectionHead, Split } from "@/components/Section";
+import { CountBars } from "@/components/graphics";
 import { StatusNote } from "@/components/StatusNote";
 import { TableWrap } from "@/components/TableWrap";
 import { repoPath } from "@/lib/site";
@@ -40,8 +41,6 @@ export function SuitePage({ slug }: { slug: string }) {
     { id: "reproduce", label: "Reproduce" },
     { id: "versions", label: "Versions" },
   ];
-  // Bands alternate, whichever of them this suite has.
-  const tone = (id: string) => (parts.findIndex((p) => p.id === id) % 2 ? "tint" : "plain");
 
   const composition: { key: string; label: string; count: number | null | undefined }[] = [
     ...(dataset.splits ?? []).map((x) => ({ key: `split-${x.key}`, label: `Split: ${x.key.replace(/_/g, " ")}`, count: x.count })),
@@ -61,7 +60,7 @@ export function SuitePage({ slug }: { slug: string }) {
         parent={{ href: "/#suites", label: "The four suites" }}
         actions={
           <>
-            <a href="#reproduce" className="btn btn-signal">
+            <a href="#reproduce" className="btn btn-ink">
               {isDay60 ? "How to run it" : "Run this suite"}
             </a>
             <a href="#definitions" className="btn btn-line">
@@ -101,7 +100,7 @@ export function SuitePage({ slug }: { slug: string }) {
       </Section>
 
       {results.reference ? (
-        <Section tone={tone("reference")} labelledBy="reference">
+        <Section labelledBy="reference">
           <SectionHead id="reference" title="The dataset's own reference policy">
             The dataset ships with a synthetic decision policy, so you can see how the costs behave before any system is scored.
           </SectionHead>
@@ -110,7 +109,7 @@ export function SuitePage({ slug }: { slug: string }) {
       ) : null}
 
       {results.rubric?.length ? (
-        <Section tone={tone("rubric")} labelledBy="rubric">
+        <Section labelledBy="rubric">
           <SectionHead id="rubric" title="The rubric">
             One hundred points, scored on a live deployment sixty days after go-live.
           </SectionHead>
@@ -118,7 +117,7 @@ export function SuitePage({ slug }: { slug: string }) {
         </Section>
       ) : null}
 
-      <Section tone={tone("definitions")} labelledBy="definitions">
+      <Section labelledBy="definitions">
         <SectionHead id="definitions" title="Metric definitions">
           Each metric states its formula, its numerator, its denominator and what it leaves out. Each has{" "}
           <a href={repoPath(clauses.path)}>clause language</a> for a statement of work, where [X] is a value the parties agree.
@@ -127,7 +126,7 @@ export function SuitePage({ slug }: { slug: string }) {
       </Section>
 
       {s.tier ? (
-        <Section tone={tone("tiers")} labelledBy="tiers">
+        <Section labelledBy="tiers">
           <SectionHead id="tiers" title="Difficulty tiers">
             A tier is set when the item is made. It never changes because a system found the item hard.
           </SectionHead>
@@ -137,7 +136,7 @@ export function SuitePage({ slug }: { slug: string }) {
         </Section>
       ) : null}
 
-      <Section tone={tone("dataset")} labelledBy="dataset">
+      <Section labelledBy="dataset">
         <Split
           id="dataset"
           title="The data"
@@ -162,6 +161,7 @@ export function SuitePage({ slug }: { slug: string }) {
         >
           {dataset.present ? (
             <>
+              <CountBars items={(cross?.tiers ?? []).flatMap((t) => (t.count === null ? [] : [{ label: `Tier ${t.key}`, count: t.count }]))} />
               <TableWrap label={`${s.name} dataset composition`}>
                 <table className="table table-dense">
                   <thead>
@@ -197,7 +197,7 @@ export function SuitePage({ slug }: { slug: string }) {
         </Split>
       </Section>
 
-      <Section tone={tone("reproduce")} labelledBy="reproduce">
+      <Section labelledBy="reproduce">
         <Split
           id="reproduce"
           title={isDay60 ? "How to run it" : "Reproduce"}
@@ -220,7 +220,7 @@ export function SuitePage({ slug }: { slug: string }) {
         </Split>
       </Section>
 
-      <Section tone={tone("versions")} labelledBy="versions">
+      <Section labelledBy="versions">
         <Split
           id="versions"
           title="Versions and hashes"

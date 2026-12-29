@@ -20,7 +20,7 @@ export default function Page() {
         title="Disputes"
         lead="Anyone may dispute any figure. The process is public, and its outcomes are published whichever way they go."
         actions={
-          <a href={ISSUES_URL} className="btn btn-signal">
+          <a href={ISSUES_URL} className="btn btn-ink">
             Raise a dispute on GitHub
           </a>
         }
@@ -49,7 +49,7 @@ export default function Page() {
         </Split>
       </Section>
 
-      <Section tone="tint" labelledBy="log">
+      <Section labelledBy="log">
         <Split id="log" title="The log" intro={<p>Every dispute raised, with its status and its outcome.</p>}>
           <p className="empty">No dispute has been raised. No results table has been published yet, so there is no figure to dispute.</p>
         </Split>

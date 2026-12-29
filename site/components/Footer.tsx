@@ -1,12 +1,12 @@
 import Link from "next/link";
 import { benchmarks } from "@/lib/data";
 import { Wordmark } from "@/components/Mark";
-import { ISSUES_URL, LAB_NAME, MAIN_SITE_URL, NAV, REPO_URL, SUITE_LINKS } from "@/lib/site";
+import { ISSUES_URL, LAB_LOCATION, LAB_NAME, MAIN_SITE_URL, NAV, REPO_URL, SUITE_LINKS } from "@/lib/site";
 
 export function Footer() {
   const { charter, harness, generatedAt } = benchmarks;
   return (
-    <footer className="footer on-ink">
+    <footer className="footer">
       <div className="container">
         <div className="footer-columns">
           <div className="footer-col">
@@ -16,6 +16,9 @@ export function Footer() {
             <p className="note" style={{ marginTop: 14, maxWidth: "36ch" }}>
               Four benchmark suites for BPO work, published by {LAB_NAME} with their definitions, data, scorer and disputes
               process.
+            </p>
+            <p className="note" style={{ marginTop: 10 }}>
+              {LAB_LOCATION}
             </p>
           </div>
           <div className="footer-col">

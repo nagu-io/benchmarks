@@ -2,6 +2,7 @@ import Link from "next/link";
 import { benchmarks } from "@/lib/data";
 import { PageHero } from "@/components/PageHero";
 import { Section, SectionHead, Split } from "@/components/Section";
+import { Chain, Icon, type IconName } from "@/components/graphics";
 import { StatusNote } from "@/components/StatusNote";
 import { TableWrap } from "@/components/TableWrap";
 import { LAB_NAME, pageMeta, REPO_URL } from "@/lib/site";
@@ -12,6 +13,8 @@ export const metadata = pageMeta({
     "Four benchmark suites for document, voice, back-office and AI-operations systems, with every definition written so a BPO can put it in a contract.",
   path: "/",
 });
+
+const ICON: Record<string, IconName> = { "messy-scan": "document", "honest-containment": "voice", "exception-economics": "office", "day-60": "time" };
 
 /** The rules in one line each. The charter holds them in full, and its section numbers are the anchors. */
 const RULES: { name: string; text: string }[] = [
@@ -34,7 +37,7 @@ export default function Page() {
         lead="They measure the distance between the number in a vendor deck and the number a process produces in production, in definitions a BPO can put in a contract."
         actions={
           <>
-            <a href="#suites" className="btn btn-signal">
+            <a href="#suites" className="btn btn-ink">
               See the suites
             </a>
             <a href={REPO_URL} className="btn btn-line">
@@ -56,7 +59,8 @@ export default function Page() {
         </SectionHead>
         <div className="card-grid">
           {suites.map((s) => (
-            <Link key={s.slug} href={`/${s.slug}`} className="card card-large">
+            <Link key={s.slug} href={`/${s.slug}`} className="card">
+              <Icon name={ICON[s.slug] ?? "data"} />
               <h3 className="h-title">{s.name}</h3>
               <p className="body">{s.measures}.</p>
               <dl className="facts">
@@ -78,7 +82,7 @@ export default function Page() {
         </div>
       </Section>
 
-      <Section tone="tint" labelledBy="what-exists">
+      <Section labelledBy="what-exists">
         <SectionHead id="what-exists" title="What you can use today">
           Three labelled datasets and one rubric, each with its scorer. Every count is read from the published files when this
           page is built.
@@ -120,6 +124,24 @@ export default function Page() {
           </table>
         </TableWrap>
         <StatusNote />
+      </Section>
+
+      <Section labelledBy="figure">
+        <Split
+          id="figure"
+          title="How a figure gets on a table"
+          intro={<p>Each stage is published, so anyone can repeat it and dispute the result.</p>}
+        >
+          <Chain
+            links={[
+              { name: "Data", does: "Generated from a seed, with its labels", icon: "data" },
+              { name: "Harness", does: "The same prompts go to every system", icon: "environment" },
+              { name: "Three runs", does: "At the same settings, never one", icon: "operations" },
+              { name: "Scorer", does: "Mean, spread and denominator, on one row", icon: "evaluation" },
+            ]}
+            note="No system has been through it yet, ours included."
+          />
+        </Split>
       </Section>
 
       <Section labelledBy="rules">

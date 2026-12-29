@@ -23,7 +23,7 @@ export default function Page() {
         lead="Point the harness at a folder of your own documents, with your own labels. It scores any model, document service or pipeline with the prompts and the scorer used here."
         actions={
           <>
-            <a href="#quickstart" className="btn btn-signal">
+            <a href="#quickstart" className="btn btn-ink">
               Go to the quickstart
             </a>
             <a href={repoPath("harness")} className="btn btn-line">
@@ -52,7 +52,7 @@ export default function Page() {
         </Split>
       </Section>
 
-      <Section tone="tint" labelledBy="adapters">
+      <Section labelledBy="adapters">
         <SectionHead id="adapters" title="What it can score">
           Our own pipeline goes through the same interface as everyone else&apos;s.
         </SectionHead>

@@ -67,7 +67,7 @@ export default function Page() {
         </Split>
       </Section>
 
-      <Section tone="tint" labelledBy="rules">
+      <Section labelledBy="rules">
         <Split
           id="rules"
           title="What counts as a version change"

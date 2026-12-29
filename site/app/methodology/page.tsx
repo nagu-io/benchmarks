@@ -21,7 +21,7 @@ export default function Page() {
         title="Methodology"
         lead="The charter every suite follows, in full. Where a dataset, a results table or a report disagrees with it, the charter wins until it is changed here and its version is raised."
         actions={
-          <a href={repoPath(clauses.path)} className="btn btn-signal">
+          <a href={repoPath(clauses.path)} className="btn btn-ink">
             Contract clauses for every metric
           </a>
         }

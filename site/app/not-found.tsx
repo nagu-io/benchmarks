@@ -7,7 +7,7 @@ export default function NotFound() {
       title="Page not found"
       lead="There is nothing at this address. It may have changed since the link was made."
       actions={
-        <Link href="/" className="btn btn-signal">
+        <Link href="/" className="btn btn-ink">
           Go to the four suites
         </Link>
       }

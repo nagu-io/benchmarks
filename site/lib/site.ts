@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 /** The two names. Every page, title and link reads them from here. */
 export const SITE_NAME = "Conclusion Bench";
 export const LAB_NAME = "Conclusion Labs";
+/** The same line as on the main site, which owns it. */
+export const LAB_LOCATION = "Based in India, working with teams worldwide";
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://conclusion-bench.vercel.app").replace(/\/$/, "");
 export const MAIN_SITE_URL = "https://conclusionlabs.vercel.app";
 export const REPO = "nagu-io/benchmarks";
