@@ -1,6 +1,7 @@
 import { benchmarks } from "@/lib/data";
-import { Rail, Reading, Section, Wide } from "@/components/Section";
 import { Blocks } from "@/components/Markdown";
+import { PageHero } from "@/components/PageHero";
+import { Section } from "@/components/Section";
 import { pageMeta, repoPath } from "@/lib/site";
 
 export const metadata = pageMeta({
@@ -11,63 +12,52 @@ export const metadata = pageMeta({
 });
 
 export default function Page() {
-  const { charter } = benchmarks;
+  const { charter, clauses } = benchmarks;
+  // How the file is split up in the repository, and a status the last section states in full.
+  const sections = charter.sections.filter((s) => !["the-charter-in-parts", "status"].includes(s.id));
   return (
     <>
-      <Section hero>
-        <Reading>
-          <p className="note" style={{ marginBottom: 12 }}>
-            Charter {charter.version} · written {charter.written} · <code>{charter.path}</code>
-          </p>
-          <h1 className="page-title">Benchmark charter and methodology</h1>
-          <p className="lead" style={{ marginTop: 24 }}>
-            The document every suite follows. Where a dataset, a harness, a results table or a report disagrees with it,
-            this document wins until it is changed here and the version is raised.
-          </p>
-          <p className="body" style={{ marginTop: 24 }}>
-            This page is rendered from the charter file itself when the site is built. It is not a summary of it, and it
-            cannot drift from it. The figures marked &quot;arithmetic example&quot; in section 3 are invented numbers
-            that demonstrate a formula. They are not results, ours or anyone&apos;s, and quoting one as a result is a
-            misuse of this document.
-          </p>
-        </Reading>
-        <Rail label="Contents">
-          <ul className="toc">
-            {charter.sections.map((s) => (
-              <li key={s.id}>
-                <a href={`#${s.id}`}>{s.title}</a>
-              </li>
-            ))}
-          </ul>
-          <p style={{ marginTop: 24 }}>
-            The clause language for every metric is in <a href={repoPath(benchmarks.clauses.path)}>contract-clauses.md</a>,
-            version {benchmarks.clauses.version ?? "not set"}.
-          </p>
-          <ul className="toc" style={{ marginTop: 24 }}>
-            {charter.frontMatter.map((line) => (
-              <li key={line}>{line}</li>
-            ))}
-          </ul>
-        </Rail>
-      </Section>
+      <PageHero
+        title="Methodology"
+        lead="The charter every suite follows, in full. Where a dataset, a results table or a report disagrees with it, the charter wins until it is changed here and its version is raised."
+        actions={
+          <a href={repoPath(clauses.path)} className="btn btn-signal">
+            Contract clauses for every metric
+          </a>
+        }
+        facts={[
+          { name: "Version", value: charter.version ?? "not set" },
+          { name: "Written", value: charter.written ?? "not set" },
+          { name: "Covers", value: "All four suites" },
+          { name: "Examples in section 3", value: "Invented figures that show a formula, not results" },
+        ]}
+      />
 
       <Section labelledBy="charter">
-        <Wide>
-          <h2 className="sr-only" id="charter">
-            The charter
-          </h2>
-          <div className="doc" style={{ marginBottom: 40 }}>
-            <Blocks blocks={charter.preamble} tableLabel="Charter preamble" />
-          </div>
+        <h2 className="sr-only" id="charter">
+          The charter
+        </h2>
+        <div className="article-grid">
+          <aside className="article-side" aria-label="Contents">
+            <nav aria-label="Sections of the charter">
+              <ol>
+                {sections.map((s) => (
+                  <li key={s.id}>
+                    <a href={`#${s.id}`}>{s.title}</a>
+                  </li>
+                ))}
+              </ol>
+            </nav>
+          </aside>
           <div className="doc">
-            {charter.sections.map((s) => (
+            {sections.map((s) => (
               <section key={s.id} aria-labelledby={s.id}>
                 <h2 id={s.id}>{s.title}</h2>
                 <Blocks blocks={s.blocks} tableLabel={s.title} />
               </section>
             ))}
           </div>
-        </Wide>
+        </div>
       </Section>
     </>
   );

@@ -31,7 +31,7 @@ pip install pyyaml --break-system-packages
 
 ## The four commands
 
-From `10-benchmarks/datasets/exception-economics/`:
+From `datasets/exception-economics/`:
 
 ```bash
 python3 generate.py --seed 20260902

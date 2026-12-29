@@ -29,7 +29,7 @@ def build_parser() -> argparse.ArgumentParser:
         prog="bench-harness",
         description=(
             "Evaluation harness for the Conclusion Labs benchmark suites. "
-            "Metric definitions come from 10-benchmarks/charter/methodology.md."
+            "Metric definitions come from charter/methodology.md."
         ),
     )
     parser.add_argument("--version", action="version", version=f"bench-harness {HARNESS_VERSION}")

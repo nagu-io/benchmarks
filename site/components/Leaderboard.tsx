@@ -26,7 +26,7 @@ const NOT_RUN = "not run";
 
 // Caps stop one long cell from stretching the table past the grid. Nothing is truncated:
 // the text wraps inside the cap, and the verbatim reason is published under the table.
-const CAPS: Record<string, number> = { system: 17, provider: 12, modelVersion: 16, status: 26 };
+const CAPS: Record<string, number> = { system: 17, provider: 12, modelVersion: 16, status: 14 };
 
 /**
  * The leaderboard: one row per system, sortable on every column, filtered by difficulty
@@ -89,7 +89,7 @@ export function Leaderboard({
       }
     }
     values.status = r.status;
-    text.status = r.reason ? `${r.status}: ${r.reason}` : r.status;
+    text.status = r.status === NOT_RUN ? "Not run yet" : r.status;
     muted.push("status");
     return { id: r.id, values, text, muted };
   });
@@ -100,14 +100,9 @@ export function Leaderboard({
   ];
 
   const footnote = [
-    "Column headings sort the table. A figure that was never produced sorts last in both directions; it is not a low score.",
-    columns.some((c) => c.key === "modelVersion")
-      ? 'A model version reading "not set" is a decision a person makes before a run, per charter 10.3; the harness stores no version string that nobody chose.'
-      : null,
-    "Charter 5.6: our own system is scored by the same harness, from the same commit, with the same prompts, and sits wherever the sort puts it, with no highlight and no position advantage.",
-  ]
-    .filter(Boolean)
-    .join(" ");
+    "Column headings sort the table. A row with no figure sorts last in both directions.",
+    "Our own system gets no highlight and no position advantage.",
+  ].join(" ");
 
   return (
     <div>
@@ -155,10 +150,9 @@ export function Leaderboard({
       <p className="filter-note" role="status">
         {noLanguageDimension ? `${noLanguageDimension} ` : null}
         {sliceCount === null
-          ? `Selected slice: ${sliceLabel}. ${noLabelledSet ?? "No count is published for this slice."}`
-          : `Selected slice: ${sliceLabel}. ${sliceCount.toLocaleString("en-GB")} ${unitPlural} in the labelled set.`}{" "}
-        The filter changes the denominator a row would be measured over. Every measured cell reads {NOT_RUN} in every
-        slice.
+          ? `Showing ${sliceLabel}. ${noLabelledSet ?? "No count is published for this slice."}`
+          : `Showing ${sliceLabel}: ${sliceCount.toLocaleString("en-GB")} ${unitPlural} in the labelled set.`}{" "}
+        The filter changes what each percentage is a share of.
       </p>
 
       <div style={{ marginTop: 24 }}>

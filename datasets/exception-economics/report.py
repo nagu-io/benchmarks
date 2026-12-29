@@ -293,7 +293,7 @@ def render_leaderboard(scores: dict, labour: dict) -> str:
     parts += [
         "`DRIFT` is zero at every threshold. No drift monitor is modelled in this "
         "suite. Whether a deployment's monitoring sees a drift, and how long it takes "
-        "to say so, is measured by the Day-60 suite in `10-benchmarks/day-60/`, not "
+        "to say so, is measured by the Day-60 suite in `day-60/`, not "
         "by this one.",
         "",
     ]
@@ -683,7 +683,7 @@ def render_cfo(scores: dict, drift: dict, labour: dict) -> str:
         "and what were the same two figures ninety days later, with both endpoints "
         "and both sample sizes.",
         "",
-        "The contract language for all three is in `10-benchmarks/charter/"
+        "The contract language for all three is in `charter/"
         "contract-clauses.md`, clauses 13 to 16.",
         "",
     ]
@@ -905,7 +905,7 @@ def render_reproduce(scores: dict, drift: dict, manifest: dict) -> str:
         "",
         "## The four commands",
         "",
-        "From `10-benchmarks/datasets/exception-economics/`:",
+        "From `datasets/exception-economics/`:",
         "",
         "```bash",
         f"python3 generate.py --seed {manifest['seed']}",

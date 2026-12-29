@@ -87,7 +87,7 @@ export function SortableTable({
       </p>
       <TableWrap label={caption}>
         <table className="table">
-          <caption>{caption}</caption>
+          <caption className="sr-only">{caption}</caption>
           <thead>
             <tr>
               {columns.map((c) => {
@@ -147,7 +147,7 @@ export function SortableTable({
                     );
                     if (i === 0) {
                       return (
-                        <th key={c.key} scope="row" style={{ fontWeight: 400 }}>
+                        <th key={c.key} scope="row">
                           {content}
                         </th>
                       );

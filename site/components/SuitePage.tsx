@@ -1,345 +1,251 @@
 import Link from "next/link";
 import { benchmarks, suite as getSuite, type Suite } from "@/lib/data";
-import { Full, Rail, Reading, Section, SectionHeading, Wide } from "@/components/Section";
-import { StatusBanner } from "@/components/StatusBanner";
-import { Leaderboard } from "@/components/Leaderboard";
-import { BarChart } from "@/components/BarChart";
-import { Definitions } from "@/components/Definitions";
-import { Blocks } from "@/components/Markdown";
-import { Reproduce } from "@/components/Reproduce";
-import { PromptHashes, Provenance } from "@/components/Provenance";
-import { TableWrap } from "@/components/TableWrap";
-import { ReferencePolicy } from "@/components/ReferencePolicy";
 import { Day60Rubric } from "@/components/Day60Rubric";
-import { repoPath, REPO_PUBLISHED, REPO_URL } from "@/lib/site";
+import { Definitions } from "@/components/Definitions";
+import { Leaderboard } from "@/components/Leaderboard";
+import { Blocks } from "@/components/Markdown";
+import { PageHero } from "@/components/PageHero";
+import { PageNav } from "@/components/PageNav";
+import { PromptHashes, Provenance } from "@/components/Provenance";
+import { ReferencePolicy } from "@/components/ReferencePolicy";
+import { Reproduce } from "@/components/Reproduce";
+import { Section, SectionHead, Split } from "@/components/Section";
+import { StatusNote } from "@/components/StatusNote";
+import { TableWrap } from "@/components/TableWrap";
+import { repoPath } from "@/lib/site";
+
+const many = (n: number | null | undefined) => n?.toLocaleString("en-GB");
 
 export function SuitePage({ slug }: { slug: string }) {
   const s: Suite = getSuite(slug);
-  const { charter } = benchmarks;
-  const cross = s.dataset.cross;
+  const { charter, clauses } = benchmarks;
+  const { dataset, results } = s;
+  const cross = dataset.cross;
+  const isDay60 = slug === "day-60";
+  const unitNoun = dataset.unitPlural ?? "items";
   const noLanguage =
     cross && cross.languages.length === 1 && cross.languages[0]?.key === "not-applicable"
-      ? "This suite has no language dimension: a work item is a record, not a document or a conversation."
+      ? "A work item is a record, so this suite has no language dimension."
       : !cross
-        ? "The tier here describes the exercise, not an item in a dataset: this suite has no labelled set and no language dimension."
+        ? "The tier describes the exercise, so this suite has no language dimension."
         : undefined;
 
-  const tierOptions = cross?.tiers ?? [];
-  const languageOptions = noLanguage ? [] : (cross?.languages ?? []);
-  const isDay60 = slug === "day-60";
-  const unitNoun = s.dataset.unitPlural ?? "items";
-  const leaderboardCaption = isDay60
-    ? `${s.name}: deployments exercised against the published rubric, scored 0 to 100`
-    : `${s.name}: every system scored by the same harness, from the same commit, on the same data`;
-  const verbatim = s.results.rows.filter((r) => (r.reasonFull?.length ?? 0) > 0);
-  const chartEmpty = isDay60
-    ? `Nothing to plot. No deployment has been exercised, so there is no Day-60 score to draw. Charter 10.4: a chart with no run renders an empty state, not example bars.`
-    : `Nothing to plot. No system has been run, so there is no ${s.headline.toLowerCase()} to draw. Charter 10.4: a chart with no run renders an empty state, not example bars. The reason for each row is in the status column above.`;
+  const parts = [
+    { id: "leaderboard", label: isDay60 ? "Scores" : "Leaderboard" },
+    ...(results.reference ? [{ id: "reference", label: "Reference policy" }] : []),
+    ...(results.rubric?.length ? [{ id: "rubric", label: "The rubric" }] : []),
+    { id: "definitions", label: "Definitions" },
+    ...(s.tier ? [{ id: "tiers", label: "Tiers" }] : []),
+    { id: "dataset", label: "The data" },
+    { id: "reproduce", label: "Reproduce" },
+    { id: "versions", label: "Versions" },
+  ];
+  // Bands alternate, whichever of them this suite has.
+  const tone = (id: string) => (parts.findIndex((p) => p.id === id) % 2 ? "tint" : "plain");
+
+  const composition: { key: string; label: string; count: number | null | undefined }[] = [
+    ...(dataset.splits ?? []).map((x) => ({ key: `split-${x.key}`, label: `Split: ${x.key.replace(/_/g, " ")}`, count: x.count })),
+    ...(dataset.types ?? []).map((x) => ({ key: `type-${x.key}`, label: x.key.replace(/_/g, " "), count: x.count })),
+    ...(cross?.tiers ?? []).map((x) => ({ key: `tier-${x.key}`, label: `Tier ${x.key}`, count: x.count })),
+    ...(cross?.languages ?? [])
+      .filter((x) => x.key !== "not-applicable")
+      .map((x) => ({ key: `lang-${x.key}`, label: x.label, count: x.count })),
+    ...(dataset.audio ? [{ key: "audio", label: "Contacts with rendered audio", count: dataset.audio }] : []),
+  ];
 
   return (
     <>
-      <Section hero>
-        <Reading>
-          <p className="note" style={{ marginBottom: 12 }}>
-            Suite · {s.line}
-          </p>
-          <h1 className="page-title">{s.name}</h1>
-          <p className="lead" style={{ marginTop: 24 }}>
-            {s.measures}.
-          </p>
-        </Reading>
-        <Rail label={`Charter ${charter.version}, section 2`}>
-          <p>
-            Unit scored: {s.unit.toLowerCase()}. Headline metric: {s.headline.toLowerCase()}.
-          </p>
-          <p>
-            Built from <code>{s.builtFrom}</code>.
-          </p>
-          <p>
-            On this page: <a href="#leaderboard">leaderboard</a>, <a href="#definitions">metric definitions</a>,{" "}
-            <a href="#tiers">difficulty tiers</a>, <a href="#reproduce">reproduce</a>,{" "}
-            <a href="#versions">versions and hashes</a>.
-          </p>
-        </Rail>
-      </Section>
-
-      <Section labelledBy="status">
-        <Wide>
-          <SectionHeading id="status">Status</SectionHeading>
-          <StatusBanner suite={{ name: s.name, charterStatus: s.charterStatus }} />
-        </Wide>
-      </Section>
+      <PageHero
+        title={s.name}
+        lead={`${s.measures}.`}
+        parent={{ href: "/#suites", label: "The four suites" }}
+        actions={
+          <>
+            <a href="#reproduce" className="btn btn-signal">
+              {isDay60 ? "How to run it" : "Run this suite"}
+            </a>
+            <a href="#definitions" className="btn btn-line">
+              Metric definitions
+            </a>
+          </>
+        }
+        facts={[
+          { name: "Unit scored", value: s.unit },
+          { name: "Headline metric", value: s.headline },
+          { name: "Data", value: dataset.present ? `${many(cross?.total) ?? ""} labelled ${unitNoun}, synthetic` : "A rubric and scripted exercises" },
+          { name: "Scored so far", value: isDay60 ? "No deployment yet" : "No system yet" },
+        ]}
+      />
+      <PageNav items={parts} />
 
       <Section labelledBy="leaderboard">
-        <Full>
-          <SectionHeading id="leaderboard">Leaderboard</SectionHeading>
-          <Leaderboard
-            caption={leaderboardCaption}
-            columns={s.results.columns}
-            rows={s.results.rows}
-            unitPlural={unitNoun}
-            tiers={tierOptions}
-            languages={languageOptions}
-            cells={cross?.cells ?? {}}
-            total={cross?.total ?? null}
-            noLanguageDimension={noLanguage}
-            noLabelledSet={
-              isDay60
-                ? "No deployment has been exercised at any tier, so the slice carries no count. A Day-60 score is only comparable with another Day-60 score run at the same tier."
-                : undefined
-            }
-            emptyMessage={
-              isDay60
-                ? "No deployment has been exercised. A Day-60 score needs a live deployment, a partner and an exercise window agreed in writing under charter 4.5.1."
-                : undefined
-            }
-          />
-          {verbatim.length > 0 ? (
-            <div style={{ marginTop: 32 }}>
-              <p className="ui" style={{ fontWeight: 500, marginBottom: 12 }}>
-                The preflight failures, verbatim
-              </p>
-              <p className="note" style={{ maxWidth: "68ch", marginBottom: 16 }}>
-                The status column carries each reason in a few words. The full text below is what the runner wrote into{" "}
-                <code>{s.results.dir}/runs/&lt;system&gt;/run-1/run.json</code> when it checked the preflight and called
-                nothing.
-              </p>
-              <TableWrap label="Preflight failures, verbatim">
-                <table className="table table-dense">
-                  <tbody>
-                    {verbatim.map((r) => (
-                      <tr key={r.id}>
-                        <th scope="row" style={{ fontWeight: 400, width: "22%" }}>
-                          {r.system}
-                        </th>
-                        <td className="not-run">
-                          <ul className="prose-list" style={{ maxWidth: "72ch" }}>
-                            {(r.reasonFull ?? []).map((f, i) => (
-                              <li key={i}>{f}</li>
-                            ))}
-                          </ul>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </TableWrap>
-            </div>
-          ) : null}
-
-          <div style={{ marginTop: 40 }}>
-            <BarChart
-              title={`${s.headline}, by ${isDay60 ? "deployment" : "system"}`}
-              bars={s.results.rows.map((r) => ({ label: r.system, automated: null }))}
-              emptyMessage={chartEmpty}
-            />
-          </div>
-        </Full>
+        <SectionHead id="leaderboard" title={isDay60 ? "Scores" : "Leaderboard"}>
+          {isDay60
+            ? "Deployments exercised against the published rubric, scored 0 to 100."
+            : "Every system is scored by the same harness, from the same commit, on the same data."}
+        </SectionHead>
+        <StatusNote exercise={isDay60} />
+        <Leaderboard
+          caption={isDay60 ? `${s.name} scores` : `${s.name} leaderboard`}
+          columns={results.columns}
+          rows={results.rows}
+          unitPlural={unitNoun}
+          tiers={cross?.tiers ?? []}
+          languages={noLanguage ? [] : (cross?.languages ?? [])}
+          cells={cross?.cells ?? {}}
+          total={cross?.total ?? null}
+          noLanguageDimension={noLanguage}
+          noLabelledSet={isDay60 ? "A Day-60 score compares only with another score run at the same tier." : undefined}
+          emptyMessage={isDay60 ? "No deployment has been exercised yet." : undefined}
+        />
       </Section>
 
-      {s.results.reference ? (
-        <Section labelledBy="reference">
-          <Full>
-            <SectionHeading id="reference">The dataset&apos;s reference decision policy</SectionHeading>
-            <ReferencePolicy reference={s.results.reference} dir={s.results.dir} />
-          </Full>
+      {results.reference ? (
+        <Section tone={tone("reference")} labelledBy="reference">
+          <SectionHead id="reference" title="The dataset's own reference policy">
+            The dataset ships with a synthetic decision policy, so you can see how the costs behave before any system is scored.
+          </SectionHead>
+          <ReferencePolicy reference={results.reference} />
         </Section>
       ) : null}
 
-      {s.results.rubric && s.results.rubric.length > 0 ? (
-        <Section labelledBy="rubric">
-          <Full>
-            <SectionHeading id="rubric">The rubric</SectionHeading>
-            <Day60Rubric results={s.results} />
-          </Full>
+      {results.rubric?.length ? (
+        <Section tone={tone("rubric")} labelledBy="rubric">
+          <SectionHead id="rubric" title="The rubric">
+            One hundred points, scored on a live deployment sixty days after go-live.
+          </SectionHead>
+          <Day60Rubric results={results} />
         </Section>
       ) : null}
 
-      <Section labelledBy="definitions">
-        <Wide>
-          <SectionHeading id="definitions">Metric definitions</SectionHeading>
-          <p className="body" style={{ marginBottom: 24 }}>
-            Read from charter {charter.version} section 3 when this page was built. Each metric carries its formula, its
-            numerator, its denominator and its exclusions, and each has clause language in{" "}
-            <code>{benchmarks.clauses.path}</code> so it can be written into a statement of work. The charter&apos;s
-            arithmetic examples are left out here: they are invented numbers that demonstrate a formula, and beside a
-            table of &quot;not run&quot; they would read as results.
-          </p>
-          <Definitions metrics={s.metrics} charterVersion={charter.version} />
-        </Wide>
+      <Section tone={tone("definitions")} labelledBy="definitions">
+        <SectionHead id="definitions" title="Metric definitions">
+          Each metric states its formula, its numerator, its denominator and what it leaves out. Each has{" "}
+          <a href={repoPath(clauses.path)}>clause language</a> for a statement of work, where [X] is a value the parties agree.
+        </SectionHead>
+        <Definitions metrics={s.metrics} />
       </Section>
 
       {s.tier ? (
-        <Section labelledBy="tiers">
-          <Wide>
-            <SectionHeading id="tiers">Difficulty tiers</SectionHeading>
-            <p className="body" style={{ marginBottom: 24 }}>
-              Charter {charter.version} section {s.tierSection}. A tier is a property of the item, assigned when it is
-              generated, and it never changes because a system found the item hard.
-            </p>
-            <div className="doc" style={{ maxWidth: "none" }}>
-              <Blocks blocks={s.tier.blocks} tableLabel={`${s.name} tiers`} />
-            </div>
-          </Wide>
+        <Section tone={tone("tiers")} labelledBy="tiers">
+          <SectionHead id="tiers" title="Difficulty tiers">
+            A tier is set when the item is made. It never changes because a system found the item hard.
+          </SectionHead>
+          <div className="doc doc-wide">
+            <Blocks blocks={s.tier.blocks} tableLabel={`${s.name} tiers`} />
+          </div>
         </Section>
       ) : null}
 
-      <Section labelledBy="dataset">
-        <Wide>
-          <SectionHeading id="dataset">The data</SectionHeading>
-        </Wide>
-        <Reading>
-          {s.dataset.present ? (
-            <div className="stack-3">
-              <p className="body">
-                {s.dataset.cross?.total?.toLocaleString("en-GB")} {s.dataset.unitPlural}, version{" "}
-                {s.dataset.version ?? "not set"}, generated from seed {String(s.dataset.seed ?? "not set")}. Every item
-                is synthetic. Charter 6.1: nothing is scraped, and no real document, transcript, recording or partner
-                record enters a public set.
-              </p>
+      <Section tone={tone("dataset")} labelledBy="dataset">
+        <Split
+          id="dataset"
+          title="The data"
+          intro={
+            dataset.present ? (
+              <>
+                <p>
+                  {many(cross?.total)} {unitNoun}, version {dataset.version ?? "not set"}, generated from seed{" "}
+                  {String(dataset.seed ?? "not set")}. Every item is synthetic: no real document, transcript or partner record
+                  enters a public set.
+                </p>
+                {dataset.sampleCount ? (
+                  <p>
+                    <a href={repoPath(dataset.samplePath ?? dataset.path ?? "")} className="more">
+                      {dataset.sampleCount === cross?.total ? "Get the whole set" : `Get the ${many(dataset.sampleCount)}-item sample`}
+                    </a>
+                  </p>
+                ) : null}
+              </>
+            ) : undefined
+          }
+        >
+          {dataset.present ? (
+            <>
               <TableWrap label={`${s.name} dataset composition`}>
                 <table className="table table-dense">
-                  <caption>
-                    Composition, read at build time from <code>{s.dataset.countedFrom ?? "the dataset"}</code>. The
-                    ground truth is rebuilt from the seed rather than committed, so a build from a clone of this
-                    repository reads the committed manifest instead; the two carry the same counts.
-                  </caption>
                   <thead>
                     <tr>
-                      <th scope="col">Line</th>
+                      <th scope="col">Composition</th>
                       <th scope="col" className="numeric">
-                        {s.dataset.unitPlural}
+                        {unitNoun.charAt(0).toUpperCase() + unitNoun.slice(1)}
                       </th>
                     </tr>
                   </thead>
                   <tbody>
-                    {(s.dataset.splits ?? []).map((sp) => (
-                      <tr key={`split-${sp.key}`}>
-                        <th scope="row" style={{ fontWeight: 400 }}>
-                          Split: {sp.key.replace(/_/g, " ")}
-                        </th>
-                        <td className="numeric">{sp.count.toLocaleString("en-GB")}</td>
+                    {composition.map((c) => (
+                      <tr key={c.key}>
+                        <th scope="row">{c.label}</th>
+                        <td className="numeric">{many(c.count) ?? "not stated"}</td>
                       </tr>
                     ))}
-                    {(s.dataset.types ?? []).map((t) => (
-                      <tr key={`type-${t.key}`}>
-                        <th scope="row" style={{ fontWeight: 400 }}>
-                          {t.key.replace(/_/g, " ")}
-                        </th>
-                        <td className="numeric">{t.count?.toLocaleString("en-GB") ?? "not exercised"}</td>
-                      </tr>
-                    ))}
-                    {(s.dataset.cross?.tiers ?? []).map((t) => (
-                      <tr key={`tier-${t.key}`}>
-                        <th scope="row" style={{ fontWeight: 400 }}>
-                          Tier {t.key}
-                        </th>
-                        <td className="numeric">{t.count?.toLocaleString("en-GB") ?? "not exercised"}</td>
-                      </tr>
-                    ))}
-                    {(s.dataset.cross?.languages ?? [])
-                      .filter((l) => l.key !== "not-applicable")
-                      .map((l) => (
-                        <tr key={`lang-${l.key}`}>
-                          <th scope="row" style={{ fontWeight: 400 }}>
-                            {l.label}
-                          </th>
-                          <td className="numeric">{l.count?.toLocaleString("en-GB") ?? "not stated"}</td>
-                        </tr>
-                      ))}
-                    {s.dataset.audio ? (
-                      <tr>
-                        <th scope="row" style={{ fontWeight: 400 }}>
-                          Contacts with rendered audio
-                        </th>
-                        <td className="numeric">{s.dataset.audio.toLocaleString("en-GB")}</td>
-                      </tr>
-                    ) : null}
                   </tbody>
                 </table>
               </TableWrap>
-            </div>
-          ) : (
-            <p className="body">
-              This suite has no dataset. It is a rubric and a set of scripted exercises run against a live deployment,
-              ours or anyone&apos;s, sixty days after go-live.
-            </p>
-          )}
-        </Reading>
-        <Rail label="The public sample">
-          {s.dataset.present ? (
-            <>
-              <p>
-                {s.dataset.sampleCount === null || s.dataset.sampleCount === undefined
-                  ? "The sample size is not published for this suite."
-                  : `${s.dataset.sampleCount.toLocaleString("en-GB")} ${s.dataset.unitPlural}, drawn to the same tier and language mix as the whole set, published under CC BY 4.0.`}
-              </p>
-              <p>
-                <a href={repoPath(s.dataset.samplePath ?? s.dataset.path ?? "")}>
-                  {s.dataset.samplePath ?? s.dataset.path}
-                </a>
-              </p>
-              {s.dataset.privateCount ? (
-                <p>
-                  A further {s.dataset.privateCount.toLocaleString("en-GB")} {s.dataset.unitPlural} are held privately
-                  and never published. Charter 5.10: the private split exists to detect tuning against the public one.
+              {dataset.privateCount ? (
+                <p className="filter-note">
+                  A further {many(dataset.privateCount)} {unitNoun} are held privately, to detect tuning against the public set.
                 </p>
               ) : null}
-              {REPO_PUBLISHED ? null : (
-                <p>
-                  The public repository <a href={REPO_URL}>{REPO_URL.replace("https://", "")}</a> is not created yet, so
-                  that link does not resolve. The path is the path inside it.
-                </p>
-              )}
             </>
           ) : (
-            <p>
-              Nothing to download. The rubric, the scripted incidents and the self-assessment are documents, listed
-              under the reproduce section below.
+            <p className="body">
+              This suite has no dataset. It is a rubric and a set of scripted exercises, run against a live deployment sixty days
+              after go-live, ours or anyone else&apos;s.
             </p>
           )}
-        </Rail>
+        </Split>
       </Section>
 
-      <Section labelledBy="reproduce">
-        <Wide>
-          <SectionHeading id="reproduce">Reproduce</SectionHeading>
-        </Wide>
-        <Reading>
+      <Section tone={tone("reproduce")} labelledBy="reproduce">
+        <Split
+          id="reproduce"
+          title={isDay60 ? "How to run it" : "Reproduce"}
+          intro={
+            <>
+              <p>
+                {isDay60
+                  ? "A person runs the exercises and scores them against the rubric. These documents hold the procedure."
+                  : "The commands rebuild the dataset from its seed and run the harness against it."}
+              </p>
+              <p>
+                <Link href="/run-it-yourself" className="more">
+                  Run it on your own data
+                </Link>
+              </p>
+            </>
+          }
+        >
           <Reproduce suite={s} />
-        </Reading>
-        <Rail label="Charter 5.5">
-          <p>
-            Every result is reproducible from a commit. A figure that cannot be reproduced from the dataset version and
-            hash, the harness version and commit, the prompt set hash, the model version string, the run date, the price
-            list date and the exact command line is withdrawn, not defended.
-          </p>
-          <p>
-            <Link href="/run-it-yourself">Run it on your own data</Link>.
-          </p>
-        </Rail>
+        </Split>
       </Section>
 
-      <Section labelledBy="versions">
-        <Wide>
-          <SectionHeading id="versions">Versions and hashes</SectionHeading>
-        </Wide>
-        <Reading>
-          <div className="stack-3">
+      <Section tone={tone("versions")} labelledBy="versions">
+        <Split
+          id="versions"
+          title="Versions and hashes"
+          intro={
+            <>
+              <p>
+                What a figure needs beside it before anyone can check it. No table mixes versions, and a superseded table stays
+                published with a link to its replacement.
+              </p>
+              <p>
+                <Link href="/disputes" className="more">
+                  Dispute a figure
+                </Link>
+              </p>
+            </>
+          }
+        >
+          <div className="stack-4">
             <Provenance suite={s} />
-            <PromptHashes hashes={s.results.promptHashes} />
+            <PromptHashes hashes={results.promptHashes} />
           </div>
-        </Reading>
-        <Rail label="Charter 7.3">
-          <p>
-            No table mixes versions. A row produced under a different dataset, harness or charter version sits in a
-            different table, and a superseded table stays published, marked superseded, with a link to the one that
-            replaced it.
-          </p>
-          <p>
-            <Link href="/changelog">Changelog</Link> · <Link href="/disputes">Dispute a figure on this page</Link>
-          </p>
-        </Rail>
+        </Split>
+        <p className="note charter-line">
+          Charter {charter.version ?? "not set"}. <Link href="/changelog">Changelog</Link>
+        </p>
       </Section>
     </>
   );

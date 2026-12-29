@@ -4,7 +4,7 @@ A score out of 100 for a deployment sixty days after go-live. Ours or anyone's.
 
 Rubric version 1.0.0 · Charter version 1.0.0 · Written 2026-09-02.
 
-Governed by `10-benchmarks/charter/methodology.md`. Where this rubric and the charter
+Governed by `charter/methodology.md`. Where this rubric and the charter
 disagree, the charter wins until it is changed there and its version is raised. The
 metric definitions this rubric scores are charter 3.18 (drift detection lead time),
 3.19 (incident mean time to restore), 3.20 (rollback time) and 3.21 (report

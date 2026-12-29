@@ -17,7 +17,7 @@ You need Python 3.11 and about five minutes. Nothing below reaches a network unt
 ### 1. Install
 
 ```bash
-cd 10-benchmarks/harness
+cd harness
 pip install -e .
 ```
 
@@ -144,18 +144,18 @@ Every adapter reads its credential from an environment variable. When the variab
 
 | Model name | What it is | Required | Optional |
 |---|---|---|---|
-| `openai` | OpenAI chat completions | `OPENAI_API_KEY` | — |
-| `anthropic` | Anthropic messages | `ANTHROPIC_API_KEY` | — |
-| `google` | Google Gemini generateContent | `GOOGLE_API_KEY` | — |
-| `mistral` | Mistral chat completions | `MISTRAL_API_KEY` | — |
+| `openai` | OpenAI chat completions | `OPENAI_API_KEY` | none |
+| `anthropic` | Anthropic messages | `ANTHROPIC_API_KEY` | none |
+| `google` | Google Gemini generateContent | `GOOGLE_API_KEY` | none |
+| `mistral` | Mistral chat completions | `MISTRAL_API_KEY` | none |
 | `local-vllm` | vLLM, OpenAI-compatible | `LOCAL_OPENAI_BASE_URL` | `LOCAL_OPENAI_API_KEY` |
 | `local-ollama` | Ollama, OpenAI-compatible | `LOCAL_OPENAI_BASE_URL` | `LOCAL_OPENAI_API_KEY` |
 | `aws-textract` | Textract AnalyzeDocument | `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` | `AWS_REGION`, `AWS_SESSION_TOKEN` |
-| `azure-document-intelligence` | Azure AI Document Intelligence | `AZURE_DOCUMENT_INTELLIGENCE_ENDPOINT`, `AZURE_DOCUMENT_INTELLIGENCE_KEY` | — |
+| `azure-document-intelligence` | Azure AI Document Intelligence | `AZURE_DOCUMENT_INTELLIGENCE_ENDPOINT`, `AZURE_DOCUMENT_INTELLIGENCE_KEY` | none |
 | `google-document-ai` | Google Document AI | `GOOGLE_APPLICATION_CREDENTIALS`, `GOOGLE_DOCAI_PROCESSOR` | `GOOGLE_DOCAI_PROJECT`, `GOOGLE_DOCAI_LOCATION` |
 | `http-endpoint` | Any IDP vendor, over HTTP | `BENCH_HTTP_ENDPOINT_URL` | `BENCH_HTTP_ENDPOINT_TOKEN` |
 | `lab-pipeline` | Our own pipeline, same adapter | `BENCH_HTTP_ENDPOINT_URL` | `BENCH_HTTP_ENDPOINT_TOKEN` |
-| `dry-run-fixture` | Recorded synthetic fixture | none | — |
+| `dry-run-fixture` | Recorded synthetic fixture | none | none |
 
 For a self-hosted server the required variable is the base URL, because that is the piece without which the adapter cannot run; a key is optional, since a local server often has none.
 
@@ -222,7 +222,7 @@ The exception rate is a function of the threshold and moves the moment the thres
 
 `prompts/messy-scan-v1.0.0.md`. One file per suite, versioned in the filename, identical for every model. Every report prints the prompt in full and records its SHA-256, taken over the file before any placeholder is filled. Each document's rendered prompt is stored with that document's raw response.
 
-The only permitted differences between models are the mechanical requirements of an interface — where a system instruction goes, how an image is encoded, the maximum output tokens, whether a structured-output mode is used. Every such difference is listed per model in the report under "interface differences".
+The only permitted differences between models are the mechanical requirements of an interface: where a system instruction goes, how an image is encoded, the maximum output tokens, whether a structured-output mode is used. Every such difference is listed per model in the report under "interface differences".
 
 ---
 
@@ -271,7 +271,7 @@ Every fixture in `tests/fixtures/` is synthetic and is labelled as such in `test
 
 ## Adding a model
 
-Add a row to `src/bench_harness/data/models.yaml` naming an adapter and the environment variables it reads. If it speaks an existing shape — OpenAI chat completions, or the generic HTTP contract — that is the whole change. A new provider shape is a subclass with `_build_request` and `_parse_response`; splitting those two is what lets the contract tests drive it from a recorded fixture with no network.
+Add a row to `src/bench_harness/data/models.yaml` naming an adapter and the environment variables it reads. If it speaks an existing shape (OpenAI chat completions, or the generic HTTP contract), that is the whole change. A new provider shape is a subclass with `_build_request` and `_parse_response`; splitting those two is what lets the contract tests drive it from a recorded fixture with no network.
 
 Adding an adapter is a minor harness version. Changing a scoring rule, the field-rules file or the alias table can move a figure, so it is a major version (charter 7.1).
 

@@ -11,22 +11,16 @@ const num = (n: number | null | undefined, dp = 1) =>
  * with one of its own. These figures describe that policy and that threshold. They
  * describe no vendor's system, and no row here is a measurement of a model.
  */
-export function ReferencePolicy({ reference, dir }: { reference: Reference; dir: string | null }) {
+export function ReferencePolicy({ reference }: { reference: Reference }) {
   const thresholds = reference.thresholds;
   const chartThreshold = thresholds[0];
 
   return (
     <div className="stack-4">
-      <div className="banner" style={{ borderLeftColor: "var(--color-red)" }}>
-        <p className="banner-title condensed">Not a system result</p>
-        <p className="body" style={{ fontSize: 15 }}>
-          The figures below come from the dataset&apos;s own {reference.note ?? "reference decision policy"}: a
-          synthetic confidence and proposed outcome generated with each item. It is a property of the dataset. It is not
-          a measurement of any model, service or vendor, and no figure below should be read as one. The leaderboard
-          above is the measurement, and it is empty.
-        </p>
-        <p className="note">
-          Population: {reference.population ?? "not stated"}. Read from <code>{dir}/scores-baseline.json</code>.
+      <div className="notes">
+        <p>
+          <strong>Not a system result.</strong> These figures describe a synthetic confidence and proposed outcome generated with
+          each item. They measure no model, service or vendor.
         </p>
       </div>
 
@@ -34,8 +28,7 @@ export function ReferencePolicy({ reference, dir }: { reference: Reference; dir:
         <TableWrap label="Reference decision policy at three confidence thresholds">
           <table className="table">
             <caption>
-              Charter 3.14.6: automation rate is never published alone. The wrong-automation figure sits on the same
-              row.
+              Automation rate is never published alone: the wrong automations sit on the same row.
             </caption>
             <thead>
               <tr>
@@ -69,7 +62,7 @@ export function ReferencePolicy({ reference, dir }: { reference: Reference; dir:
             <tbody>
               {thresholds.map((t) => (
                 <tr key={String(t.threshold)}>
-                  <th scope="row" style={{ fontWeight: 400 }}>
+                  <th scope="row">
                     {t.threshold === null ? "not run" : t.threshold.toFixed(2)}
                   </th>
                   <td className="numeric">{pct(t.rates?.automation_rate)}</td>
@@ -88,10 +81,8 @@ export function ReferencePolicy({ reference, dir }: { reference: Reference; dir:
         <p className="filter-note">
           Sample size {thresholds[0]?.counts?.items_admitted?.toLocaleString("en-GB") ?? "not stated"} items admitted, at
           every threshold, out of {thresholds[0]?.counts?.items_received?.toLocaleString("en-GB") ?? "not stated"}{" "}
-          received. Money is at the placeholder reviewer rates the labour model states:{" "}
-          {thresholds[0]?.cost?.rate_status ?? "status not stated"}. They are not market rates and they are not a
-          measurement. Machine cost per item is zero because no system has been run, so every net cost figure here is
-          labour only.
+          received. Reviewer rates are illustrative until a partner supplies real ones, and machine cost is zero because no
+          system has been run, so each net cost is labour only.
         </p>
       </div>
 
@@ -107,9 +98,8 @@ export function ReferencePolicy({ reference, dir }: { reference: Reference; dir:
             emptyMessage="Nothing to plot."
           />
           <p className="filter-note">
-            A property of the dataset, not a measurement of a system. The yellow fill is the share the policy carried
-            with no person; the red mark under the remainder is the share that reached a reviewer. Charter 4.1.4: a
-            headline figure moves when the mix moves, so the per-tier table travels with it.
+            The yellow fill is the share the policy carried with no person. The red mark under the remainder is the share that
+            reached a reviewer.
           </p>
         </div>
       ) : null}
@@ -150,7 +140,7 @@ export function ReferencePolicy({ reference, dir }: { reference: Reference; dir:
             <tbody>
               {(chartThreshold?.byTier ?? []).map((t) => (
                 <tr key={t.tier}>
-                  <th scope="row" style={{ fontWeight: 400 }}>
+                  <th scope="row">
                     {t.tier}
                   </th>
                   <td className="numeric">{t.admitted?.toLocaleString("en-GB") ?? "not run"}</td>
@@ -197,7 +187,7 @@ export function ReferencePolicy({ reference, dir }: { reference: Reference; dir:
               <tbody>
                 {reference.sweepPoints.map((p) => (
                   <tr key={String(p.threshold)}>
-                    <th scope="row" style={{ fontWeight: 400 }}>
+                    <th scope="row">
                       {Number(p.threshold).toFixed(2)}
                     </th>
                     <td className="numeric">{pct(p.automation_rate)}</td>
@@ -214,29 +204,8 @@ export function ReferencePolicy({ reference, dir }: { reference: Reference; dir:
             Minimising threshold {reference.sweepMinimising?.toFixed(2) ?? "not stated"}, at which the policy automates{" "}
             {pct(reference.sweepBest.automation_rate)} percent of admitted items at a net cost of{" "}
             {num(reference.sweepBest.net_cost_per_item_inr, 4)} INR per item, with{" "}
-            {reference.sweepBest.open_exposure_items ?? 0} items in open exposure. Again: a property of this dataset and
-            this synthetic policy, at placeholder labour rates.
+            {reference.sweepBest.open_exposure_items ?? 0} items in open exposure.
           </p>
-        </div>
-      ) : null}
-
-      {reference.labourStatus ? (
-        <div>
-          <TableWrap label="Status of the labour model behind the money">
-            <table className="table table-dense">
-              <caption>Charter 3.15.6: money figures stay marked placeholder until a partner supplies the rate.</caption>
-              <tbody>
-                {Object.entries(reference.labourStatus).map(([k, v]) => (
-                  <tr key={k}>
-                    <th scope="row" style={{ fontWeight: 400, width: "40%" }}>
-                      {k.replace(/_/g, " ")}
-                    </th>
-                    <td className="not-run">{String(v)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </TableWrap>
         </div>
       ) : null}
     </div>

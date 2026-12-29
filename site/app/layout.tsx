@@ -2,11 +2,12 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import { TopBar } from "@/components/TopBar";
+import { CtaBand } from "@/components/CtaBand";
 import { Footer } from "@/components/Footer";
 import { DEFAULT_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 
-// Self-hosted IBM Plex from the fontsource packages, the same two faces and the same
-// versions the marketing site pins: latin 400 and 500, condensed 500.
+// Self-hosted IBM Plex from the fontsource packages, the same face and the same
+// version the marketing site pins: latin 400 and 500.
 const plexSans = localFont({
   src: [
     { path: "../node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-400-normal.woff2", weight: "400", style: "normal" },
@@ -15,20 +16,6 @@ const plexSans = localFont({
   variable: "--font-plex-sans",
   display: "swap",
   fallback: ["-apple-system", "Segoe UI", "Helvetica", "Arial", "sans-serif"],
-  adjustFontFallback: "Arial",
-});
-
-const plexCondensed = localFont({
-  src: [
-    {
-      path: "../node_modules/@fontsource/ibm-plex-sans-condensed/files/ibm-plex-sans-condensed-latin-500-normal.woff2",
-      weight: "500",
-      style: "normal",
-    },
-  ],
-  variable: "--font-plex-condensed",
-  display: "swap",
-  fallback: ["IBM Plex Sans", "-apple-system", "Segoe UI", "Helvetica", "Arial", "sans-serif"],
   adjustFontFallback: "Arial",
 });
 
@@ -50,13 +37,14 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${plexSans.variable} ${plexCondensed.variable}`}>
+    <html lang="en" className={plexSans.variable}>
       <body>
         <a href="#main" className="skip-link">
           Skip to content
         </a>
         <TopBar />
         <main id="main">{children}</main>
+        <CtaBand />
         <Footer />
       </body>
     </html>

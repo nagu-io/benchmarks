@@ -5,7 +5,7 @@ Charter version 1.0.0
 Written 2026-09-02
 Applies to: Messy Scan, Honest Containment, Exception Economics, Day-60
 
-> Read this first. Every task in `10-benchmarks/` follows this document. Where a dataset, a harness, a results table or a report disagrees with it, this document wins until it is changed here and the version is raised.
+> Read this first. Every suite follows this document. Where a dataset, a harness, a results table or a report disagrees with it, this document wins until it is changed here and the version is raised.
 >
 > Two warnings that hold throughout. First, the figures marked "arithmetic example" in section 3 are arithmetic. They are invented to show how a formula is applied. They are not results, not ours and not anyone's, and they are never quoted outside the paragraph they sit in. Second, no suite has been run. Section 10 states the status and the reason.
 

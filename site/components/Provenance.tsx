@@ -14,20 +14,17 @@ export function Provenance({ suite }: { suite: Suite }) {
     ["Charter version", benchmarks.charter.version ?? "not set"],
     ["Ground-truth hash", results.groundTruthSha ?? dataset.groundTruthSha ?? "not published for this suite"],
     ["Dataset manifest hash", results.datasetManifestSha ?? "not published for this suite"],
-    ["Results folder", results.dir ?? "does not exist: the suite has not been run"],
+    ["Results folder", results.dir ?? "not run"],
     ["Run date", results.runDate ?? "not run"],
-    ["Price list date", "not run: no provider charge has been incurred"],
+    ["Price list date", "not run"],
   ];
   return (
     <TableWrap label={`Versions and hashes for ${suite.name}`}>
       <table className="table table-dense">
-        <caption>
-          Charter 5.5: a figure that cannot be reproduced from the items below is withdrawn rather than defended.
-        </caption>
         <tbody>
           {rows.map(([k, v]) => (
             <tr key={k}>
-              <th scope="row" style={{ fontWeight: 400, width: "40%" }}>
+              <th scope="row" style={{ width: "40%" }}>
                 {k}
               </th>
               <td className={v.startsWith("not ") || v.startsWith("does not") ? "not-run" : undefined}>{v}</td>
@@ -47,8 +44,7 @@ export function PromptHashes({ hashes }: { hashes: Record<string, string> | null
     <TableWrap label="Prompt hashes">
       <table className="table table-dense">
         <caption>
-          Charter 5.1: every prompt is published in full and hashed into every report that used it. There is no private
-          prompt.
+          Every prompt is published in full and hashed into each report that used it.
         </caption>
         <thead>
           <tr>
@@ -59,7 +55,7 @@ export function PromptHashes({ hashes }: { hashes: Record<string, string> | null
         <tbody>
           {entries.map(([k, v]) => (
             <tr key={k}>
-              <th scope="row" style={{ fontWeight: 400 }}>
+              <th scope="row">
                 {k}
               </th>
               <td>{v}</td>

@@ -1,54 +1,39 @@
 import type { ReactNode } from "react";
 
-/** A page section: the 12-column grid inside. `hero` is the ink header each page opens with. */
-export function Section({
-  children,
-  id,
-  hero,
-  tight,
-  labelledBy,
-}: {
-  children: ReactNode;
-  id?: string;
-  hero?: boolean;
-  tight?: boolean;
-  labelledBy?: string;
-}) {
-  const classes = ["section", hero ? "section-hero on-ink" : "", tight ? "section-tight" : ""].filter(Boolean).join(" ");
+type SectionProps = { children: ReactNode; id?: string; tone?: "plain" | "tint"; labelledBy: string };
+
+/** A band of the page. plain is white, tint is the pale grey. */
+export function Section({ children, id, tone = "plain", labelledBy }: SectionProps) {
   return (
-    <section id={id} className={classes} aria-labelledby={labelledBy}>
-      <div className="container">
-        <div className="grid12">{children}</div>
-      </div>
+    <section id={id} className={`section section-${tone}`} aria-labelledby={labelledBy}>
+      <div className="container">{children}</div>
     </section>
   );
 }
 
-export function Reading({ children }: { children: ReactNode }) {
-  return <div className="reading">{children}</div>;
-}
-
-export function Wide({ children }: { children: ReactNode }) {
-  return <div className="wide">{children}</div>;
-}
-
-export function Full({ children }: { children: ReactNode }) {
-  return <div className="full">{children}</div>;
-}
-
-export function Rail({ label, children }: { label?: string; children?: ReactNode }) {
+/** Heading and a sentence or two on the left, the substance on the right. */
+export function Split({ id, title, intro, children }: { id: string; title: ReactNode; intro?: ReactNode; children: ReactNode }) {
   return (
-    <div className="rail">
-      {label ? <p>{label}</p> : null}
-      {children}
+    <div className="split">
+      <div className="split-head">
+        <h2 id={id} className="h-section">
+          {title}
+        </h2>
+        {intro ? <div className="split-intro">{intro}</div> : null}
+      </div>
+      <div className="split-body">{children}</div>
     </div>
   );
 }
 
-export function SectionHeading({ id, children }: { id: string; children: ReactNode }) {
+/** A heading over content that needs the full width, such as a wide table. */
+export function SectionHead({ id, title, children }: { id: string; title: ReactNode; children?: ReactNode }) {
   return (
-    <h2 id={id} className="h-section" style={{ marginBottom: 24 }}>
-      {children}
-    </h2>
+    <div className="section-head">
+      <h2 id={id} className="h-section h-wide">
+        {title}
+      </h2>
+      {children ? <p className="lead">{children}</p> : null}
+    </div>
   );
 }

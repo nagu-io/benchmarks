@@ -410,7 +410,7 @@ made on it was made on something else.
 5. What was not applicable, and therefore removed from the achievable total.
 
 Clause language for every target this assessment looks for is in
-`10-benchmarks/charter/contract-clauses.md`, clauses 17 to 20.
+`charter/contract-clauses.md`, clauses 17 to 20.
 
 ---
 

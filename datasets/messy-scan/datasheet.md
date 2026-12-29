@@ -25,7 +25,7 @@ against. This dataset is one half of the measurement; `harness/` is the other.
 The Messy Scan Benchmark measures field-level accuracy, document-level
 straight-through-processing rate, exception rate, confidence calibration, cost per
 document and latency, per difficulty tier and per language. The definitions live in
-`10-benchmarks/charter/methodology.md` and govern this dataset.
+`charter/methodology.md` and govern this dataset.
 
 **Who created it and who funded it?**
 Conclusion Labs, for its own benchmark programme. No external funding.
@@ -400,7 +400,7 @@ Yes.
   fixed set of field labels and one sentence, not a corpus.
 
 **Is there a repository of works that use it?**
-Results produced by Conclusion Labs will live under `10-benchmarks/results/` with
+Results produced by Conclusion Labs will live under `results/` with
 the dataset version in the folder name.
 
 ---

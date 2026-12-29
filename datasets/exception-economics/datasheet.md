@@ -30,7 +30,7 @@ work saved by a right one, and because some wrong automations are never found at
 This dataset is one half of the measurement of that trade. `labour-model.yaml` is the
 other half: it converts the outcomes into reviewer minutes, rework minutes and money,
 so that automation rate and its cost can be read on the same row. The metric
-definitions live in `10-benchmarks/charter/methodology.md` sections 3.14 to 3.17 and
+definitions live in `charter/methodology.md` sections 3.14 to 3.17 and
 govern everything here.
 
 **Who created it and who funded it?**

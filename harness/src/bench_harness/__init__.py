@@ -1,6 +1,6 @@
 """bench-harness — the Conclusion Labs benchmark harness.
 
-Metric definitions come from `10-benchmarks/charter/methodology.md`. Where this
+Metric definitions come from `charter/methodology.md`. Where this
 code and that document disagree, the document wins and this code is a defect.
 
 Two rules govern every line in this package:

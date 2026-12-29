@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Exception Economics scorer v1.0.0.
 
-Computes, per `10-benchmarks/charter/methodology.md`:
+Computes, per `charter/methodology.md`:
 
   automation rate                    charter 3.14
   wrong-automation rework minutes    charter 3.15, per 1,000 automated items

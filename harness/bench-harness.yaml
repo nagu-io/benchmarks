@@ -9,7 +9,7 @@ split: public_sample
 prompt: messy-scan-v1.0.0.md
 prices: ./prices.yaml
 
-# Real runs land in 10-benchmarks/results/<suite>-v<dataset version>/<model>/.
+# Real runs land in results/<suite>-v<dataset version>/<model>/.
 out: ../results
 
 runs: 3

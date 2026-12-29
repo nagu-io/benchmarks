@@ -46,13 +46,6 @@ export function Day60Rubric({ results }: { results: Results }) {
 
   return (
     <div className="stack-4">
-      <p className="body">
-        A Day-60 score is 100 points against the rubric below, run against a live deployment sixty days after go-live.
-        Every observed value is empty because no deployment has been exercised. Charter 4.5.1: an exercise that cannot
-        meet the safety conditions is not run, and the affected rubric lines are scored &quot;not exercised&quot;, never
-        assumed.
-      </p>
-
       <div className="filters">
         <div>
           <label className="label" htmlFor={`${base}-section`}>
@@ -75,7 +68,7 @@ export function Day60Rubric({ results }: { results: Results }) {
       </p>
 
       <SortableTable
-        caption="Day-60 rubric lines, read from day-60/scoresheet.csv"
+        caption="Rubric lines"
         columns={[
           { key: "lineId", label: "Line", type: "text", sortable: true },
           { key: "line", label: "What is scored", type: "text", sortable: true },
@@ -86,15 +79,14 @@ export function Day60Rubric({ results }: { results: Results }) {
         ]}
         rows={rows}
         nullText="not exercised"
-        footnote="A ratio line scores full points where the observed value meets the contractual target, half where it is up to twice the target, and zero beyond that or where the contract carries no target. The bands are in day-60/rubric.md section 3.3."
+        footnote="A ratio line scores full points where the observed value meets the contractual target, half where it is up to twice the target, and zero beyond that or where the contract carries no target."
       />
 
       {context.length > 0 ? (
         <TableWrap label="What the assessor records before scoring">
           <table className="table table-dense">
             <caption>
-              Recorded before any line is scored. A Day-60 score is only comparable with another Day-60 score run at the
-              same tier, so the tier is printed beside the score.
+              Recorded before any line is scored. A score compares only with another score run at the same tier.
             </caption>
             <thead>
               <tr>
@@ -106,7 +98,7 @@ export function Day60Rubric({ results }: { results: Results }) {
             <tbody>
               {context.map((c) => (
                 <tr key={c.lineId}>
-                  <th scope="row" style={{ fontWeight: 400 }}>
+                  <th scope="row">
                     {c.line}
                   </th>
                   <td>{c.measure || c.note}</td>
@@ -135,7 +127,7 @@ export function Day60Rubric({ results }: { results: Results }) {
           <tbody>
             {totals.map((t) => (
               <tr key={t.lineId}>
-                <th scope="row" style={{ fontWeight: 400 }}>
+                <th scope="row">
                   {t.line}
                 </th>
                 <td className="numeric">{t.maxPoints ?? "not stated"}</td>

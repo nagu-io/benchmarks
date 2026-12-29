@@ -182,7 +182,7 @@ Threshold 0.95.
 | VALFAIL | 77 | 14.03 | 12.60 | 1,080.1 |
 | **All codes** | **1,374** | **8.02** | **6.00** | **11,013.7** |
 
-`DRIFT` is zero at every threshold. No drift monitor is modelled in this suite. Whether a deployment's monitoring sees a drift, and how long it takes to say so, is measured by the Day-60 suite in `10-benchmarks/day-60/`, not by this one.
+`DRIFT` is zero at every threshold. No drift monitor is modelled in this suite. Whether a deployment's monitoring sees a drift, and how long it takes to say so, is measured by the Day-60 suite in `day-60/`, not by this one.
 
 ### Wrong-automation rework, by error class
 

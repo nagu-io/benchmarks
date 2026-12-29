@@ -7,7 +7,6 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://conclusion
 export const MAIN_SITE_URL = "https://conclusionlabs.vercel.app";
 export const REPO = "nagu-io/benchmarks";
 export const REPO_URL = `https://github.com/${REPO}`;
-export const REPO_PUBLISHED = true;
 
 /** Where a dispute, a question or a correction goes. */
 export const ISSUES_URL = `${REPO_URL}/issues/new/choose`;
@@ -23,10 +22,6 @@ export const SUITE_LINKS = [
 ] as const;
 
 export const NAV = [
-  { label: "Messy Scan", href: "/messy-scan" },
-  { label: "Honest Containment", href: "/honest-containment" },
-  { label: "Exception Economics", href: "/exception-economics" },
-  { label: "Day-60", href: "/day-60" },
   { label: "Methodology", href: "/methodology" },
   { label: "Run it yourself", href: "/run-it-yourself" },
   { label: "Changelog", href: "/changelog" },
