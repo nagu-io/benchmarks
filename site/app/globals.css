@@ -849,7 +849,7 @@ a.card:active {
   padding: 12px 0 12px 32px;
   border-bottom: 1px solid var(--color-rule);
 }
-/* The block from the mark, as a bullet */
+/* The dot from the mark, as a bullet */
 .tick-list li::before {
   content: "";
   position: absolute;
@@ -857,6 +857,7 @@ a.card:active {
   top: 20px;
   width: 11px;
   height: 11px;
+  border-radius: 50%;
   background: var(--color-signal);
   box-shadow: inset 0 0 0 1px #a87f00;
 }
@@ -1496,9 +1497,9 @@ a.card:active {
   position: absolute;
   left: -27px;
   top: calc(50% - 5px);
-  width: 9px;
-  height: 11px;
-  border-radius: 2px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
   background: var(--color-signal);
   box-shadow: 0 0 0 1.5px var(--color-ink);
 }
