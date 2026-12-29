@@ -202,7 +202,7 @@ contents are covered by `MANIFEST.md` in its dataset folder.
 | `datasets/` source, manifests, policies and labelling | 13 MB | 985 KB |
 | `charter/` | 142 KB | 142 KB |
 | `day-60/` | 75 KB | 75 KB |
-| `site/` | 390 KB | 60 KB, without the generated data file |
+| `site/` | 390 KB | 45 KB, without the generated data file |
 | `bakeoff/`, `notes/` | 535 KB | 0 — neither is published |
 
 Roughly 2.1 GB of working tree, of which about 1.9 MB is committed, across 274 files.
