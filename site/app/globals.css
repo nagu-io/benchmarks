@@ -803,7 +803,7 @@ main > .section:nth-of-type(odd) .card {
 .nav-links a[data-current="true"] {
   border-bottom-color: var(--color-eye);
 }
-@media (max-width: 1179px) {
+@media (max-width: 1199px) {
   .topbar {
     position: static;
   }
