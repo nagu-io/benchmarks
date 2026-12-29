@@ -214,6 +214,6 @@ It is a simulation everywhere it appears, in the table, the chart and the prose.
 
 Data under CC BY 4.0, code under MIT, per charter 6.6.
 
-Where a generated company or person name collides with a real entity, write to
-`hello@entailmentlabs.com`. The item is removed in the next dataset version and the
+Where a generated company or person name collides with a real entity, open an
+issue in the public repository. The item is removed in the next dataset version and the
 removal is recorded in the changelog, without argument about likelihood.

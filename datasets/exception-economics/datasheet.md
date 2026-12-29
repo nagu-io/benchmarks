@@ -30,12 +30,12 @@ work saved by a right one, and because some wrong automations are never found at
 This dataset is one half of the measurement of that trade. `labour-model.yaml` is the
 other half: it converts the outcomes into reviewer minutes, rework minutes and money,
 so that automation rate and its cost can be read on the same row. The metric
-definitions live in `10-benchmarks/charter/methodology.md` sections 3.14 to 3.17 and
+definitions live in `charter/methodology.md` sections 3.14 to 3.17 and
 govern everything here.
 
 **Who created it and who funded it?**
 
-Entailment Labs, for its own benchmark programme. No external funding, no sponsorship
+Conclusion Labs, for its own benchmark programme. No external funding, no sponsorship
 and no paid placement (charter 5.7).
 
 ---
@@ -209,15 +209,15 @@ archive.
 
 ## Maintenance
 
-Maintained by the benchmark owner named in `charter/methodology.md`. Contact
-`hello@entailmentlabs.com`.
+Maintained by the benchmark owner named in `charter/methodology.md`. Contact: an
+issue in the public repository.
 
 Versioning follows charter section 7. A ground-truth correction is always a major
 dataset version, because it changes scores by construction. Superseded results stay
 published and marked superseded, with a changelog entry saying what changed.
 
-Where a generated company or person name collides with a real entity, the route is
-`hello@entailmentlabs.com`. The item is removed in the next dataset version and the
+Where a generated company or person name collides with a real entity, the route is an
+issue in the public repository. The item is removed in the next dataset version and the
 removal is recorded, without argument about likelihood (charter 6.4).
 
 ---

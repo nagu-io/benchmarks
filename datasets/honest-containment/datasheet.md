@@ -30,7 +30,7 @@ time to first token and turns to resolution. The definitions are in
 
 **Who created it and who funded it?**
 
-Entailment Labs, for its own benchmark programme. No sponsorship, no paid placement, no
+Conclusion Labs, for its own benchmark programme. No sponsorship, no paid placement, no
 pre-agreed outcome. We sell voice and chat agents and our own system is scored by this
 suite, in the same table, sorted on the metric. Charter sections 5 and 8.4 are the
 discipline we accept in return, and section 9.10 states plainly that they do not remove our
@@ -149,7 +149,7 @@ to the last four digits only. Charter section 6.3.
 
 Generated from name pools. The companies are Orbanet Mobile, Vellora Bank, Broadleaf Retail
 and Ashgrove Insurance, invented for this set. If a generated name collides with a real
-entity, write to `hello@entailmentlabs.com`: we remove the item in the next dataset version
+entity, open an issue in the public repository: we remove the item in the next dataset version
 and record the removal in the changelog, without argument about likelihood. Charter 6.4.
 
 **Adversarial content**
@@ -310,7 +310,7 @@ Versioning follows charter section 7. A ground-truth correction is a major datas
 and every affected table is re-run before it is published again. Superseded results stay
 published, marked superseded, with a changelog entry.
 
-Disputes: charter section 8.4, or `hello@entailmentlabs.com`.
+Disputes: charter section 8.4.
 
-Contact for a name collision, a ground-truth error or a removal request:
-`hello@entailmentlabs.com`.
+Contact for a name collision, a ground-truth error or a removal request: an issue in the public
+repository.

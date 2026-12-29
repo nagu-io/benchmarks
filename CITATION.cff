@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-title: Entailment Labs benchmarks
+title: Conclusion Bench
 message: >-
   If you use these datasets, the harness or any figure from these
   leaderboards, please cite this repository. Cite the version you used:
@@ -15,14 +15,13 @@ abstract: >-
   been run against any system, and every results row reads "not run" with the
   reason.
 authors:
-  - name: Entailment Labs
+  - name: Conclusion Labs
     city: Surat
     region: Gujarat
     country: IN
-    website: "https://entailmentlabs.com"
-    email: hello@entailmentlabs.com
+    website: "https://conclusionlabs.vercel.app"
 repository-code: "https://github.com/nagu-io/benchmarks"
-url: "https://bench.entailmentlabs.com"
+url: "https://conclusionlabs.vercel.app/benchmarks"
 license: CC-BY-4.0
 license-url: "https://creativecommons.org/licenses/by/4.0/legalcode"
 version: 1.0.0
@@ -41,7 +40,7 @@ references:
     title: Benchmark charter and methodology
     version: 1.0.0
     authors:
-      - name: Entailment Labs
+      - name: Conclusion Labs
     year: 2026
     notes: >-
       charter/methodology.md in this repository. Defines every metric, its
@@ -53,7 +52,7 @@ references:
     title: Benchmark contract clauses
     version: 1.0.0
     authors:
-      - name: Entailment Labs
+      - name: Conclusion Labs
     year: 2026
     notes: >-
       charter/contract-clauses.md in this repository. Clause language for each

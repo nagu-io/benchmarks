@@ -4,9 +4,9 @@ from __future__ import annotations
 
 import pytest
 
-from entail_bench.adapters.base import Response, TokenCounts, response_from_text
-from entail_bench.errors import ReconciliationError
-from entail_bench.scoring import (
+from bench_harness.adapters.base import Response, TokenCounts, response_from_text
+from bench_harness.errors import ReconciliationError
+from bench_harness.scoring import (
     Admission,
     ScoringSettings,
     audit_draw,

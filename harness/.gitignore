@@ -9,7 +9,7 @@ htmlcov/
 .venv/
 venv/
 
-# Local run output. Published results live in 10-benchmarks/results/.
+# Local run output. Published results live in results/.
 results/
 
 # Generated page images for the tiny test dataset. Rebuilt by

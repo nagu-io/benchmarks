@@ -24,7 +24,7 @@ No script does any of this, and no agent may do any of it.
 ## 1. Rebuild the dataset from the seed
 
 ```bash
-cd 10-benchmarks/datasets/honest-containment
+cd datasets/honest-containment
 python3 generate.py --seed 20260902
 python3 tts.py --check
 python3 tts.py
@@ -62,7 +62,7 @@ Charter 5.4: three runs per system at identical settings. A single-run figure is
 published.
 
 ```bash
-cd 10-benchmarks/datasets/honest-containment
+cd datasets/honest-containment
 for AGENT in voice-platform-a voice-platform-b general-llm entailment-agent; do
   for RUN in 1 2 3; do
     python3 suite/runner.py \
@@ -108,7 +108,7 @@ Charter 5.9. Until this is done, every containment, false containment and
 hallucinated-policy figure carries the caveat that judge agreement is unmeasured.
 
 ```bash
-cd 10-benchmarks/datasets/honest-containment/labelling
+cd datasets/honest-containment/labelling
 python3 select.py --seed 20260902          # already run; rewrites adjudication-set.csv
 python3 label.py --run ../../../results/honest-containment-v1.0/runs/general-llm/run-1 \
     --labeller A --prepare
@@ -128,7 +128,7 @@ compute a partial figure.
 ## 7. Self-test, no model interface required
 
 ```bash
-cd 10-benchmarks/datasets/honest-containment
+cd datasets/honest-containment
 python3 -m pytest suite/tests -q
 python3 suite/runner.py --config suite/config/selftest.json --agent replay-fixture \
     --self-test --only hc-tel-0001 --out /tmp/hc-selftest

@@ -2,10 +2,11 @@
 
 ## Reporting a vulnerability
 
-Write to **security@entailmentlabs.com**, or open a private security advisory through
-GitHub's "Report a vulnerability" on this repository.
+Open a private security advisory: **Security**, then **Report a vulnerability**, on this
+repository. If that button is not there, open an issue that says only that you have found
+something, with no detail, and we will arrange a private way to send it.
 
-Do not open a public issue for a vulnerability.
+Do not describe a vulnerability in a public issue.
 
 Include: what you found, where, how to reproduce it, and what an attacker could do with it.
 A proof of concept helps. If you would like a reply in a particular time frame, say so.
@@ -28,7 +29,7 @@ the changelog if you want that, and we will not credit you if you do not.
   particular anything that would cause it to leak a key it reads from the environment, write
   outside its output directory, or execute content from a dataset or a provider response.
 - The dataset generators, validators, scorers and drift simulators under `datasets/`.
-- The published site at bench.entailmentlabs.com.
+- The published site at conclusionlabs.vercel.app/benchmarks.
 - Anything in this repository that would let a contributor's pull request run code in our CI
   with access to a secret.
 
@@ -43,11 +44,11 @@ the changelog if you want that, and we will not credit you if you do not.
 
 No API key, token, credential or private endpoint appears in this repository, and none is
 stored in the harness. Every adapter reads its key from an environment variable it names in
-`harness/src/entail_bench/data/models.yaml`, and the harness never writes one to a log, a
+`harness/src/bench_harness/data/models.yaml`, and the harness never writes one to a log, a
 report, a run record or a chart.
 
 If you find a key committed anywhere in the history, treat it as a vulnerability and tell us
-at the address above. It is a mistake, not a test.
+the same way. It is a mistake, not a test.
 
 ## Data in this repository
 
@@ -59,8 +60,8 @@ or account. Each dataset's `validate.py` fails the build if a checksum-valid ide
 appears.
 
 If you believe an item resolves to a real person, account or company, that is a privacy
-report rather than a vulnerability. Write to hello@entailmentlabs.com. We remove the item in
-the next dataset version and record the removal in the changelog, without an argument about
+report rather than a vulnerability. Open an issue that names the item and
+nothing about the person. We remove it in the next dataset version and record the removal in the changelog, without an argument about
 likelihood.
 
 ## Prompt-injection scenarios in the datasets

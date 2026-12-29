@@ -2,7 +2,7 @@
 
 Clause language for every metric in `methodology.md` section 3, written to be pasted into `01-legal/sow-template.md` and, where the clause governs the run phase, into `01-legal/ops-retainer-schedule.md`.
 
-Owner: Benchmark owner, Entailment Labs (placeholder name)
+Owner: Benchmark owner, Conclusion Labs
 Version 1.0.0, issued against charter version 1.0.0
 Written 2026-09-02
 

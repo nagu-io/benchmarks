@@ -83,7 +83,7 @@ WINDOW_DAYS = 30
 
 # --------------------------------------------------------------------------------
 # Invented names. Nothing here is copied from a real entity. Where a generated name
-# collides with a real one, the route is hello@entailmentlabs.com and removal in the
+# collides with a real one, the route is an issue on the repository and removal in the
 # next dataset version, per charter 6.4.
 # --------------------------------------------------------------------------------
 

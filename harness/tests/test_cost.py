@@ -6,13 +6,13 @@ from decimal import Decimal
 
 import pytest
 
-from entail_bench.cost import (
+from bench_harness.cost import (
     SpendTracker,
     cost_report,
     document_cost,
     load_prices,
 )
-from entail_bench.errors import SpendCapReached
+from bench_harness.errors import SpendCapReached
 
 
 @pytest.fixture

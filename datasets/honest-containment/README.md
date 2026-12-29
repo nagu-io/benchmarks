@@ -105,7 +105,7 @@ Three runs per system at identical settings, charter 5.4. The full command set, 
 what a person must supply first, is in
 `../../results/honest-containment-v1.0/reproduce.md`.
 
-`suite/INTEGRATION.md` is the contract for wiring this into `entail-bench`.
+`suite/INTEGRATION.md` is the contract for wiring this into `bench-harness`.
 
 ## Licence
 

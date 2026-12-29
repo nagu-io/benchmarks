@@ -73,4 +73,4 @@ None of this has been reviewed. The list below is what a lawyer should look at f
 
 5.1 Two further items are for a person rather than a lawyer. An accountant should confirm the currency and the price-basis wording in Clause 6, which ties a contractual ceiling to a third party's published list price. The founder should decide the service-credit percentages in Clause 22.2 before any of these clauses is offered to a partner, because the clauses are unusable without them.
 
-5.2 Nothing in this document has been reviewed, signed, sent or relied on. It is drafting held in `10-benchmarks/charter/` until the review in this section is complete and the placeholders in section 4 are set.
+5.2 Nothing in this document has been reviewed, signed, sent or relied on. It is drafting held in `charter/` until the review in this section is complete and the placeholders in section 4 are set.

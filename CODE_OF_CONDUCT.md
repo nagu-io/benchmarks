@@ -39,9 +39,11 @@ repository, and to anyone representing the project in public.
 
 ## Enforcement
 
-Report conduct that breaches this document to **hello@entailmentlabs.com**. Reports are read
-by the benchmark owner. If the report concerns the benchmark owner, say so and it is handled
-by a founder.
+Report conduct that breaches this document through a private security advisory on this
+repository (**Security**, then **Report a vulnerability**), which only its maintainers can read,
+or with "Report content" in the menu of the comment, which goes to GitHub. Reports are read by
+the benchmark owner. If the report concerns the benchmark owner, say so and it is handled by a
+founder.
 
 We will acknowledge the report, look into it, and tell the reporter what we decided. We will
 not disclose the reporter's identity to the person reported without the reporter's agreement.

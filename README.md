@@ -1,4 +1,4 @@
-# Entailment Labs benchmarks
+# Conclusion Bench
 
 Four benchmark suites for the systems BPOs actually buy: document extraction, voice and chat
 agents, back-office automation, and the operations around a deployment sixty days after it
@@ -11,7 +11,7 @@ exclusions and a contract sentence. `charter/contract-clauses.md` turns each one
 language.
 
 Data is CC BY 4.0. Code is MIT. Leaderboards, definitions and the disputes log are at
-[bench.entailmentlabs.com](https://bench.entailmentlabs.com).
+[conclusionlabs.vercel.app/benchmarks](https://conclusionlabs.vercel.app/benchmarks).
 
 ---
 
@@ -22,7 +22,7 @@ is not a placeholder for a number we have and have not published. There is no nu
 
 | Suite | Dataset | Harness | Runs | Status |
 |---|---|---|---|---|
-| Messy Scan | v1.0.0, 1,000 documents | entail-bench 1.0.0 | 0 | not run — no model interface key, no reachable model interface |
+| Messy Scan | v1.0.0, 1,000 documents | bench-harness 1.0.0 | 0 | not run — no model interface key, no reachable model interface |
 | Honest Containment | v1.0.0, 300 contacts | suite runner 1.0.0 | 0 | not run — no model interface key, no reachable model interface |
 | Exception Economics | v1.0.0, 2,000 work items | scorer 1.0.0 | 0 | not run — no model interface key, no reachable model interface |
 | Day-60 | Rubric, not a dataset | rubric scoring | 0 | not run — requires a live deployment and an agreed exercise window |
@@ -97,25 +97,25 @@ and a self-assessment version a BPO can run against its current supplier in an a
 ## How to run them
 
 Full commands per suite are in each suite's `results/<suite>/reproduce.md`, or on the suite's
-page at bench.entailmentlabs.com. The short version:
+page of the site. The short version:
 
 ### The harness, on your own documents
 
 ```bash
 cd harness
 pip install -e .
-entail-bench --version
-entail-bench list-models
+bench-harness --version
+bench-harness list-models
 ```
 
 Put your documents in a folder with a `ground-truth.jsonl` beside them, one JSON object per
 document, then:
 
 ```bash
-entail-bench validate-config
-entail-bench run --dry-run --dataset ./their-folder --runs 3
+bench-harness validate-config
+bench-harness run --dry-run --dataset ./their-folder --runs 3
 export OPENAI_API_KEY=...
-entail-bench run --suite messy-scan --model openai --model-id <the model you are scoring> \
+bench-harness run --suite messy-scan --model openai --model-id <the model you are scoring> \
   --dataset ./their-folder --runs 3 --max-spend 25.00
 ```
 
@@ -201,7 +201,7 @@ Full text in `charter/methodology.md`, section 5. In short:
   with a plausible-looking figure — not in a table, a chart, a chart's sample data, prose or a
   test fixture.
 
-And the disclosure that belongs beside all of it: we are not neutral parties. Entailment Labs
+And the disclosure that belongs beside all of it: we are not neutral parties. Conclusion Labs
 sells systems in all four of these categories. The rules above are the discipline we accept in
 return for publishing at all, the disputes process below is the route to hold us to them, and
 neither removes the interest we have in the outcome.
@@ -211,9 +211,8 @@ neither removes the interest we have in the outcome.
 ## Disputing a figure
 
 Anyone may dispute any figure. Open a
-[dispute a result](../../issues/new?template=dispute-a-result.yml) issue, or write to
-hello@entailmentlabs.com. Name the table, the row, the dataset and harness versions, and what
-is wrong.
+[dispute a result](../../issues/new?template=dispute-a-result.yml) issue. Name the table, the
+row, the dataset and harness versions, and what is wrong.
 
 The process, its time limits and its outcomes are public. A dispute we lose stays in the log,
 with the correction linked to it. A dispute about our own system's row runs through the same
@@ -230,7 +229,7 @@ To have a system added, open an
 ```
 charter/              methodology.md and contract-clauses.md — read these first
 datasets/             generators, ground truth, datasheets, manifests, public samples
-harness/              entail-bench: adapters, scorer, prompts, tests
+harness/              bench-harness: adapters, scorer, prompts, tests
 day-60/               the rubric, the scripted incidents, the scoresheet, the self-assessment
 results/              one folder per suite version; leaderboards, findings, reproduce commands
 ```
@@ -248,7 +247,7 @@ rebuilt from a seed rather than committed, with the SHA-256 to check a rebuild a
 | Code: the harness, the generators, the scorers, the validators | MIT | `LICENSE` |
 | Data: ground truth, manifests, policy packs, transcripts, audio specifications, results | CC BY 4.0 | `LICENSE-DATA`, and `datasets/LICENSE` |
 
-Attribution for the data: *Entailment Labs benchmarks, <suite> dataset v<version>*. Cite the
+Attribution for the data: *Conclusion Bench, <suite> dataset v<version>*. Cite the
 repository with `CITATION.cff`.
 
 The private splits are not published and are not covered by either licence.
@@ -259,4 +258,4 @@ The private splits are not published and are not covered by either licence.
 
 - `CONTRIBUTING.md` — what a useful contribution looks like, and what changes a version.
 - `CODE_OF_CONDUCT.md` — how people are expected to behave here.
-- `SECURITY.md` — how to report a vulnerability. security@entailmentlabs.com.
+- `SECURITY.md` — how to report a vulnerability.

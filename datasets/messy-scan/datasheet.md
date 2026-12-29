@@ -25,10 +25,10 @@ against. This dataset is one half of the measurement; `harness/` is the other.
 The Messy Scan Benchmark measures field-level accuracy, document-level
 straight-through-processing rate, exception rate, confidence calibration, cost per
 document and latency, per difficulty tier and per language. The definitions live in
-`10-benchmarks/charter/methodology.md` and govern this dataset.
+`charter/methodology.md` and govern this dataset.
 
 **Who created it and who funded it?**
-Entailment Labs, for its own benchmark programme. No external funding.
+Conclusion Labs, for its own benchmark programme. No external funding.
 
 **Any other comments?**
 The dataset is built to be regenerated, not downloaded. Four scripts and a seed
@@ -383,7 +383,7 @@ empty and marked `not run`. Any table that says otherwise is wrong.
 **What tasks is it suitable for?**
 Field-level extraction, document classification, document-level
 straight-through-processing measurement, confidence calibration, and per-tier and
-per-language degradation studies. It is designed for `harness/` (`entail-bench`) but
+per-language degradation studies. It is designed for `harness/` (`bench-harness`) but
 the format is plain JSONL and PDFs and needs no particular harness.
 
 **Is there anything that makes it unsuitable for some uses?**
@@ -400,7 +400,7 @@ Yes.
   fixed set of field labels and one sentence, not a corpus.
 
 **Is there a repository of works that use it?**
-Results produced by Entailment Labs will live under `10-benchmarks/results/` with
+Results produced by Conclusion Labs will live under `results/` with
 the dataset version in the folder name.
 
 ---
@@ -422,7 +422,7 @@ an agent; a person publishes it.
 **Licence.**
 Data: **CC BY 4.0**. Code (`generate.py` and the four modules it assembles —
 `identifiers.py`, `content.py`, `schemas.py`, `builders.py` — plus `render.py`,
-`degrade.py` and `validate.py`): **MIT**. Attribution: "Messy Scan dataset v1.0.0, Entailment Labs, CC BY 4.0".
+`degrade.py` and `validate.py`): **MIT**. Attribution: "Messy Scan dataset v1.0.0, Conclusion Labs, CC BY 4.0".
 
 **Third-party restrictions, export controls, fees.**
 None. The typefaces used at render time are not redistributed with the dataset; they
@@ -438,8 +438,8 @@ organisation's initials, drawn by `render.py`.
 ## Maintenance
 
 **Who maintains it?**
-Entailment Labs. Contact `hello@entailmentlabs.com`. Security reports:
-`security@entailmentlabs.com`.
+Conclusion Labs. Contact: an issue in the public repository. Security reports: `SECURITY.md`
+there.
 
 **Will it be updated?**
 Yes, on the quarterly benchmark cadence set out in `charter/methodology.md`, with a
@@ -513,7 +513,7 @@ Read this before quoting any number produced with this dataset.
 
 8. **Names could still collide.** Syllable assembly makes a collision with a real
    company or person unlikely, not impossible. If a name in this dataset matches
-   yours, it is coincidence; write to `hello@entailmentlabs.com` and it will be
+   yours, it is coincidence; open an issue in the public repository and it will be
    removed in the next version.
 
 9. **Bit-level reproducibility depends on Chromium.** The plan and the ground truth

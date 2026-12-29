@@ -1,7 +1,7 @@
-# entail-bench configuration
+# bench-harness configuration
 #
-# Copy to entail-bench.yaml and edit. Every value here can be overridden on the
-# command line. `entail-bench validate-config` checks it without running
+# Copy to bench-harness.yaml and edit. Every value here can be overridden on the
+# command line. `bench-harness validate-config` checks it without running
 # anything.
 
 suite: messy-scan
@@ -47,7 +47,7 @@ models:
   - name: azure-document-intelligence
     model_id: prebuilt-document
   - name: google-document-ai
-  - name: entail-pipeline
+  - name: lab-pipeline
 
 scoring:
   # The review-queue threshold. The exception rate is a function of it and moves
@@ -59,6 +59,7 @@ scoring:
   # Sampled-audit rate. An audited document is straight-through only if the
   # audit changed nothing (charter 3.4.2).
   audit_rate: 0.0
+  # A fixed string, not a name. Changing it changes which documents the audit draws.
   audit_seed: entail-bench
   # Charter 3.3.2 compares an amount as a numeric value plus a currency code.
   # With this true, a money field returned with no currency anywhere in the
