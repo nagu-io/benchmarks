@@ -1,13 +1,13 @@
 import { SITE_NAME } from "@/lib/site";
 
-/** The lab's mark: three lines that meet at one dot. The drawing is copied from the main site, which owns it. */
-const LINES = "M6 12 C24 12 24 32 38 32 M6 32 H38 M6 52 C24 52 24 32 38 32";
+/** The lab's mark: a C and a full stop. The drawing is copied from the main site, which owns it. */
+const LETTER = "M40.6 17.9 A20 20 0 1 0 40.6 46.1";
 
 export function Mark({ size }: { size: number }) {
   return (
     <svg viewBox="0 0 64 64" width={size} height={size} aria-hidden="true">
-      <path d={LINES} fill="none" stroke="#1C2329" strokeWidth="6" />
-      <circle cx="48" cy="32" r="11" fill="#1D5FA6" />
+      <path d={LETTER} fill="none" stroke="#1C2329" strokeWidth="10" />
+      <circle cx="54" cy="50" r="7" fill="#1D5FA6" />
     </svg>
   );
 }
